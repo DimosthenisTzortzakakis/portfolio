@@ -1,0 +1,92 @@
+<!--
+  Share card — the image that shows when the site link is pasted into
+  WhatsApp, Telegram, Slack, iMessage, LinkedIn etc.
+
+  Rendered to og.jpg at exactly 1200x630 by  python3 og.py.
+  Do not add scrollbars or padding to <body> — the whole viewport is the image.
+-->
+<meta charset="utf-8">
+<title>og</title>
+<style>
+@@FONTS@@
+
+:root{
+  --ink:#08080B;
+  --bone:#EDEAF2;
+  --dust:#7A7488;
+  --hot:#FF2E88;
+  --cyan:#00F0FF;
+  --display:'Anton',Impact,sans-serif;
+  --label:'Barlow Condensed','Barlow',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:1200px;height:630px;overflow:hidden}
+body{background:var(--ink);color:var(--bone);position:relative;font-family:var(--label)}
+
+/* stage beams, same idea as the site's backdrop */
+.beams{position:absolute;inset:0;overflow:hidden}
+/* barely-there, like the site's backdrop — these should read as a room with
+   lights in it, not as a gradient */
+.beams i{position:absolute;top:-20%;height:150%;width:190px;display:block;
+  filter:blur(80px);transform-origin:50% 0}
+.beams i:nth-child(1){left:1%;background:#FF2E88;transform:rotate(10deg);opacity:.20}
+.beams i:nth-child(2){left:22%;background:#00F0FF;transform:rotate(-8deg);opacity:.09}
+.beams i:nth-child(3){left:41%;background:#8B2BFF;transform:rotate(7deg);opacity:.12}
+
+/* photo bleeds off the right edge and dissolves into the dark */
+.shot{position:absolute;top:0;right:0;bottom:0;width:46%;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.shot::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--ink) 0%,rgba(8,8,11,.66) 24%,rgba(8,8,11,.06) 58%,transparent 100%)}
+
+.copy{position:absolute;left:64px;top:0;bottom:0;width:60%;
+  display:flex;flex-direction:column;justify-content:center;z-index:3}
+
+.wordmark{font-family:var(--display);text-transform:uppercase;font-weight:400;
+  font-size:104px;line-height:.84;letter-spacing:-.03em;margin:0}
+.wordmark span{display:block}
+.wordmark .b{color:transparent;-webkit-text-stroke:2px var(--dust)}
+
+.who{display:flex;align-items:center;gap:16px;margin-top:34px}
+.who b{font-family:var(--label);font-weight:600;text-transform:uppercase;
+  letter-spacing:.22em;font-size:21px;color:var(--bone)}
+.who em{font-style:normal;font-family:var(--label);font-weight:600;
+  text-transform:uppercase;letter-spacing:.22em;font-size:21px;color:var(--dust)}
+.who .dot{width:9px;height:9px;border-radius:50%;background:var(--hot);flex:none}
+
+.rule{position:absolute;left:0;right:0;top:0;height:6px;
+  background:linear-gradient(90deg,var(--hot),var(--cyan));z-index:4}
+
+/* film grain, so it matches the site's texture */
+.grain{position:absolute;inset:0;z-index:5;opacity:.05;pointer-events:none;
+  background-image:var(--grain);background-size:200px 200px}
+</style>
+
+<div class="rule"></div>
+<div class="beams"><i></i><i></i><i></i></div>
+<div class="shot"><img src="img/og-portrait.jpg" alt=""></div>
+
+<div class="copy">
+  <h1 class="wordmark">
+    <span>VIDEO</span>
+    <span class="b">GRAPHER</span>
+    <span>&amp; EDITOR</span>
+  </h1>
+  <div class="who">
+    <span class="dot"></span>
+    <b>Dimosthenis Tzortzakakis</b>
+    <em>Athens</em>
+  </div>
+</div>
+<div class="grain"></div>
+
+<script>
+/* generated grain — keeps the card self-contained */
+(function(){
+  var s=200,c=document.createElement("canvas");c.width=c.height=s;
+  var x=c.getContext("2d"),d=x.createImageData(s,s),q=d.data;
+  for(var i=0;i<q.length;i+=4){var v=(Math.random()*255)|0;q[i]=q[i+1]=q[i+2]=v;q[i+3]=255;}
+  x.putImageData(d,0,0);
+  document.documentElement.style.setProperty("--grain","url("+c.toDataURL()+")");
+})();
+</script>

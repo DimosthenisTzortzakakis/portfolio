@@ -25,6 +25,7 @@ It goes live about 30–60 seconds after the push.
 | `video/` | The Instagram pieces, web-encoded. ~145 MB. |
 | `img/` | Instagram covers, poster frames, YouTube stills, Scrollwise shot, Boyhero logo. |
 | `fetch_media.py` | Downloads + encodes Instagram media and pulls each post's cover. |
+| `og.py` | Re-renders `og.jpg`, the image shown when the link is shared. |
 | `shrink.py` | Re-encodes `video/` smaller if the payload grows. |
 
 Everything you'd want to change is marked `▶ EDIT` in `src/`.

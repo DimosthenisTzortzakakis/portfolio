@@ -11,7 +11,8 @@ import pathlib
 root = pathlib.Path(__file__).parent
 fonts = (root / "fonts" / "fonts.css").read_text()
 
-for src, out in [("src/site.html", "index.html"), ("src/cv.html", "cv.html")]:
+for src, out in [("src/site.html", "index.html"), ("src/cv.html", "cv.html"),
+                 ("src/og.html", "og.html")]:
     p = root / src
     if not p.exists():
         continue

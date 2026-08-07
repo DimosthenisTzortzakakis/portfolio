@@ -10,6 +10,22 @@
 <meta name="description" content="Videographer and video editor in Athens. Brand films, corporate, campaign content, events and long-form series &#8212; for companies, creators and events.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08080B">
+<link rel="canonical" href="https://dimosthenistzortzakakis.github.io/portfolio/">
+<!-- share card: what WhatsApp / Telegram / Slack / LinkedIn show for the link.
+     og:image must be an absolute URL &#8212; relative paths are ignored by scrapers. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dimosthenis Tzortzakakis">
+<meta property="og:url" content="https://dimosthenistzortzakakis.github.io/portfolio/">
+<meta property="og:title" content="Dimosthenis Tzortzakakis &mdash; Videographer &amp; Editor">
+<meta property="og:description" content="Brand films, corporate, campaign content, events and long-form series. Trusted by 50+ brands, creators and events. Athens, Greece.">
+<meta property="og:image" content="https://dimosthenistzortzakakis.github.io/portfolio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dimosthenis Tzortzakakis, videographer and editor, on location with a camera">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dimosthenis Tzortzakakis &mdash; Videographer &amp; Editor">
+<meta name="twitter:description" content="Brand films, corporate, campaign content, events and long-form series. Athens, Greece.">
+<meta name="twitter:image" content="https://dimosthenistzortzakakis.github.io/portfolio/og.jpg">
 
 <script>document.documentElement.className="js"</script>
 <style>
@@ -340,6 +356,18 @@ header{position:sticky;top:0;z-index:50;
 .two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr 1fr;align-items:center}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
 
+/* &#9472;&#9472; about &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
+.me{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1fr);
+  gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:820px){.me{grid-template-columns:1fr}}
+.me figure{margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);
+  background:var(--panel);position:relative}
+.me figure::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(200deg,rgba(255,46,136,.14),transparent 46%,rgba(0,240,255,.08))}
+.me img{width:100%;height:100%;object-fit:cover;display:block}
+.me .lede b{color:var(--bone);font-weight:600}
+.me h2{margin-bottom:22px}
+
 /* &#9472;&#9472; contact &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
 .contact{text-align:left}
 .big-mail{
@@ -517,6 +545,7 @@ footer a:hover{color:var(--bone)}
     <a class="lnk" href="#work">Work</a>
     <a class="lnk" href="#shorts">Shorts</a>
     <a class="lnk" href="#kit">Kit</a>
+    <a class="lnk" href="#about">About</a>
     <a class="lnk keep" href="cv.pdf" target="_blank" rel="noopener">CV</a>
     <a class="lnk keep" href="#contact">Contact</a>
   </nav>
@@ -728,6 +757,22 @@ footer a:hover{color:var(--bone)}
     </div>
   </section>
 
+
+  <!-- &#9552;&#9552;&#9552;&#9552; ABOUT &#9552;&#9552;&#9552;&#9552; -->
+  <section class="wrap" id="about">
+    <div class="me rv">
+      <figure><img src="img/about.jpg" alt="Dimosthenis Tzortzakakis on location" loading="lazy"></figure>
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>How I<br>got here</h2>
+        <p class="lede">I studied business at AUEB, then spent semesters abroad in
+          <b>Japan</b> and <b>Iceland</b>. Carrying a camera that far is where this stopped
+          being a hobby &mdash; I came back and built a career out of it.</p>
+        <p>I still plan trips around what I want to shoot, and I'll travel for a job
+          anywhere it's worth going. Athens is home base.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- &#9552;&#9552;&#9552;&#9552; CONTACT &#9552;&#9552;&#9552;&#9552; -->
   <section class="wrap contact" id="contact">

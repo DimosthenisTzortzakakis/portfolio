@@ -1,0 +1,1065 @@
+<!--
+  ═══════════════════════════════════════════════════════════════
+  DIMOS — videographer & editor. Personal portfolio.
+  EDIT YOUR DETAILS: search for  ▶ EDIT  in this file.
+  Rebuild after editing:  python3 build.py
+  ═══════════════════════════════════════════════════════════════
+-->
+<meta charset="utf-8">
+<title>Dimos &mdash; Videographer &amp; Editor</title>
+<meta name="description" content="Videographer and video editor in Athens. Brand films, corporate, campaign content, events and long-form series — for companies, creators and events.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08080B">
+
+<script>document.documentElement.className="js"</script>
+<style>
+@@FONTS@@
+
+/* ── tokens ─────────────────────────────────────────────── */
+:root{
+  --ink:#08080B;
+  --panel:#101018;
+  --panel-2:#16161F;
+  --line:#26242F;
+  --bone:#EDEAF2;
+  --dust:#7A7488;
+  --hot:#FF2E88;
+  --cyan:#00F0FF;
+
+  --beat:0.46875s;          /* 128 BPM */
+  --bar:1.875s;             /* 4 beats */
+  --phrase:15s;             /* 32 beats */
+
+  --display:'Anton',Impact,'Haettenschweiler','Arial Narrow',sans-serif;
+  --body:'Barlow',system-ui,-apple-system,sans-serif;
+  --label:'Barlow Condensed','Barlow',system-ui,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+
+  --gutter:clamp(18px,5vw,64px);
+  --col:1180px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--bone);
+  font-family:var(--body);font-size:17px;line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
+
+/* ── the light rig (fixed backdrop) ─────────────────────── */
+#rig{position:fixed;inset:0;z-index:0;pointer-events:none}
+#rig canvas{width:100%;height:100%;display:block;opacity:.85}
+#grain{
+  position:fixed;inset:-100px;z-index:2;pointer-events:none;opacity:.05;
+  background-image:var(--grain);
+  animation:grain calc(var(--beat)*2) steps(6) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}       16%{transform:translate(-14px,7px)}
+  33%{transform:translate(9px,-11px)} 50%{transform:translate(-7px,13px)}
+  66%{transform:translate(12px,5px)}  83%{transform:translate(-11px,-8px)}
+  100%{transform:translate(0,0)}
+}
+/* vignette so type always sits on a dark ground */
+#vig{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 85% at 50% 30%,transparent 20%,rgba(8,8,11,.72) 78%,var(--ink) 100%)}
+
+/* the beat bar — a hairline at the top of the viewport that ticks */
+#pulse{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none;
+  background:linear-gradient(90deg,var(--hot),var(--cyan));
+  transform-origin:0 50%;opacity:.9}
+
+main,header,footer{position:relative;z-index:3}
+
+/* ── layout primitives ──────────────────────────────────── */
+.wrap{width:min(var(--col),100% - var(--gutter)*2);margin-inline:auto}
+section{padding-block:clamp(72px,11vw,148px)}
+.eyebrow{
+  font-family:var(--label);font-weight:600;text-transform:uppercase;
+  letter-spacing:.16em;font-size:13px;color:var(--dust);
+  display:flex;align-items:center;gap:12px;margin:0 0 22px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--hot);flex:none}
+h2{
+  font-family:var(--display);font-weight:400;text-transform:uppercase;
+  font-size:clamp(38px,7vw,76px);line-height:.92;letter-spacing:-.015em;
+  margin:0 0 28px;text-wrap:balance;
+}
+h3{font-family:var(--display);font-weight:400;text-transform:uppercase;
+  font-size:clamp(20px,2.4vw,27px);line-height:1;letter-spacing:-.01em;margin:0 0 12px}
+p{margin:0 0 18px;max-width:62ch;color:#C9C4D4}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--bone)}
+.dim{color:var(--dust)}
+
+/* ── nav ────────────────────────────────────────────────── */
+header{position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(8,8,11,.7);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:64px}
+.mark{font-family:var(--display);text-transform:uppercase;font-size:21px;letter-spacing:.01em;
+  text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:9px}
+.mark i{width:9px;height:9px;background:var(--hot);border-radius:50%;font-style:normal;
+  animation:blip var(--beat) ease-out infinite}
+@keyframes blip{0%{transform:scale(1.5);box-shadow:0 0 14px var(--hot)}70%,100%{transform:scale(1);box-shadow:0 0 0 var(--hot)}}
+.nav a.lnk{font-family:var(--label);font-weight:600;text-transform:uppercase;letter-spacing:.13em;
+  font-size:14px;color:var(--dust);text-decoration:none;transition:color .2s}
+.nav a.lnk:hover{color:var(--bone)}
+@media(max-width:820px){.nav a.lnk:not(.keep){display:none}}
+
+/* ── buttons ────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--label);font-weight:600;text-transform:uppercase;letter-spacing:.13em;
+  font-size:15px;text-decoration:none;padding:13px 22px;border:1px solid var(--line);
+  color:var(--bone);background:transparent;transition:.22s;cursor:pointer;
+}
+.btn:hover{border-color:var(--bone)}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:#0A0206}
+.btn.hot:hover{background:#FF57A0;border-color:#FF57A0}
+.btn svg{width:15px;height:15px;flex:none}
+
+/* ── hero ───────────────────────────────────────────────── */
+.hero{padding-top:clamp(48px,9vw,96px);padding-bottom:clamp(40px,6vw,72px)}
+.status{
+  display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);
+  padding:7px 14px;font-family:var(--label);font-weight:600;text-transform:uppercase;
+  letter-spacing:.14em;font-size:13px;color:var(--bone);margin-bottom:clamp(26px,4vw,40px);
+}
+.status b{width:7px;height:7px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan);animation:blip calc(var(--beat)*2) ease-out infinite}
+
+.wordmark{
+  font-family:var(--display);font-weight:400;text-transform:uppercase;
+  /* 24vw is tuned so the longest line ("GRAPHER") fills the column at
+     every width; the cap keeps it inside --col on very wide screens. */
+  font-size:clamp(52px,24vw,300px);line-height:.82;letter-spacing:-.03em;
+  margin:0;position:relative;
+}
+.wordmark span{display:block;position:relative}
+.wordmark .b{
+  color:transparent;-webkit-text-stroke:1.5px var(--dust);
+}
+/* rgb split, on the beat */
+.split{position:relative;display:inline-block}
+.split::before,.split::after{
+  content:attr(data-t);position:absolute;inset:0;pointer-events:none;
+}
+.split::before{color:var(--hot);mix-blend-mode:screen;animation:sx var(--bar) steps(1) infinite}
+.split::after{color:var(--cyan);mix-blend-mode:screen;animation:sy var(--bar) steps(1) infinite}
+@keyframes sx{0%,88%{transform:translate(0,0);opacity:0}90%{transform:translate(-5px,2px);opacity:.85}96%,100%{transform:translate(0,0);opacity:0}}
+@keyframes sy{0%,88%{transform:translate(0,0);opacity:0}90%{transform:translate(5px,-2px);opacity:.85}96%,100%{transform:translate(0,0);opacity:0}}
+
+.hero-foot{
+  display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);align-items:flex-end;
+  justify-content:space-between;margin-top:clamp(28px,4vw,44px);
+  padding-top:26px;border-top:1px solid var(--line);
+}
+.hero-foot p{margin:0;max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ── ticker ─────────────────────────────────────────────── */
+.ticker{
+  border-block:1px solid var(--line);background:var(--panel);
+  overflow:hidden;padding-block:15px;white-space:nowrap;
+}
+.ticker .row{display:inline-flex;gap:40px;padding-right:40px;
+  animation:slide 26s linear infinite;will-change:transform}
+@keyframes slide{to{transform:translateX(-100%)}}
+.ticker em{
+  font-family:var(--display);text-transform:uppercase;font-style:normal;
+  font-size:clamp(19px,2.6vw,30px);letter-spacing:-.01em;color:var(--bone);
+  display:inline-flex;align-items:center;
+}
+/* alternating solid / outline carries the rhythm — no separator shapes */
+.ticker em:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--dust)}
+
+/* ── clients ────────────────────────────────────────────── */
+/* Cells carry their own borders (collapsed with a -1px margin) rather than the
+   container drawing a grid background — otherwise a group with fewer items than
+   columns shows the container's fill as an empty grey block. Capping the column
+   at 295px keeps every group's cells the same width. */
+.clients{display:grid;gap:0;border:0;background:none;
+  grid-template-columns:repeat(auto-fit,minmax(250px,295px));justify-content:start}
+.clients>a{margin:-1px 0 0 -1px;border:1px solid var(--line);text-decoration:none;
+  display:block;position:relative}
+.clients>a::after{content:"\2197";position:absolute;top:14px;right:16px;font-family:var(--body);
+  font-size:15px;color:var(--dust);opacity:0;transition:opacity .2s,transform .2s;transform:translate(-3px,3px)}
+.clients>a:hover::after,.clients>a:focus-visible::after{opacity:1;transform:none}
+.clients>a:hover b{color:var(--hot)}
+.group{display:flex;align-items:center;gap:14px;margin:30px 0 14px}
+.group:first-child{margin-top:0}
+.group span{font-family:var(--label);font-weight:600;text-transform:uppercase;
+  letter-spacing:.18em;font-size:13px;color:var(--cyan);white-space:nowrap}
+.group::after{content:"";height:1px;background:var(--line);flex:1}
+.clients a{background:var(--ink);padding:26px 22px;transition:background .25s}
+.clients a:hover{background:var(--panel)}
+.clients b{display:block;font-family:var(--display);text-transform:uppercase;
+  font-size:20px;font-weight:400;letter-spacing:-.005em;line-height:1.05}
+.clients small{font-family:var(--label);font-weight:500;text-transform:uppercase;
+  letter-spacing:.14em;font-size:12px;color:var(--dust);display:block;margin-top:7px}
+
+/* ── services ───────────────────────────────────────────── */
+/* Explicit counts, not auto-fit: with exactly 4 cards, auto-fit orphans the
+   last one onto its own row at any width where only 3 columns fit. */
+.svc{display:grid;gap:clamp(16px,2vw,22px);grid-template-columns:repeat(4,1fr)}
+@media(max-width:1240px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.svc{grid-template-columns:1fr}}
+.svc article{border:1px solid var(--line);padding:clamp(24px,3vw,34px);background:var(--panel);
+  position:relative;overflow:hidden}
+.svc article::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,var(--hot),var(--cyan));transform:scaleX(0);
+  transform-origin:0 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.svc article:hover::after{transform:scaleX(1)}
+.svc p{font-size:16px;margin-bottom:16px}
+.svc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.svc li{font-family:var(--label);font-weight:600;text-transform:uppercase;letter-spacing:.11em;
+  font-size:12px;color:var(--dust);border:1px solid var(--line);padding:5px 10px}
+
+/* ── work grid ──────────────────────────────────────────── */
+/* Two grids, not one. Mixing 16:9 and 9:16 in a single grid makes the
+   row height track the tallest tile and punches holes in the layout.
+   Explicit counts (not auto-fill) so the last row is never a single tile. */
+.work{display:grid;gap:clamp(14px,1.8vw,20px);grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.work{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.work{grid-template-columns:1fr}}
+/* same reasoning as .svc — 4 reels must not orphan the last one */
+.reels{display:grid;gap:clamp(14px,1.8vw,20px);grid-template-columns:repeat(4,1fr)}
+@media(max-width:700px){.reels{grid-template-columns:repeat(2,1fr)}}
+.subhead{display:flex;align-items:center;gap:16px;margin:clamp(44px,6vw,72px) 0 26px}
+.subhead h3{margin:0;white-space:nowrap}
+.subhead::after{content:"";height:1px;background:var(--line);flex:1}
+.tile{
+  position:relative;display:block;text-decoration:none;overflow:hidden;
+  border:1px solid var(--line);background:var(--panel);
+  aspect-ratio:16/9;
+}
+.tile.v{aspect-ratio:9/16}
+.tile .poster{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+.tile:hover .poster,.tile:focus-visible .poster{transform:scale(1.06);filter:saturate(1.5) contrast(1.1)}
+.tile .meta{position:absolute;inset:auto 0 0 0;padding:26px 16px 16px;z-index:2;
+  background:linear-gradient(transparent,rgba(8,8,11,.72) 38%,rgba(8,8,11,.96) 82%)}
+.tile .tag{font-family:var(--label);font-weight:600;text-transform:uppercase;
+  letter-spacing:.15em;font-size:12px;color:var(--cyan);display:block;margin-bottom:5px}
+.tile .name{font-family:var(--display);text-transform:uppercase;font-size:clamp(17px,1.75vw,23px);
+  line-height:1.02;letter-spacing:-.015em;color:var(--bone);display:block}
+.tile .tc{position:absolute;top:12px;right:12px;z-index:2;font-family:var(--mono);
+  font-size:11px;letter-spacing:.06em;color:var(--bone);background:rgba(8,8,11,.82);
+  padding:4px 8px;border:1px solid rgba(237,234,242,.18);backdrop-filter:blur(4px)}
+.tile .rec{position:absolute;top:14px;left:14px;z-index:2;display:flex;align-items:center;gap:6px;
+  font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--bone);opacity:0;transition:opacity .3s}
+.tile:hover .rec,.tile:focus-visible .rec{opacity:1}
+.tile .rec i{width:8px;height:8px;border-radius:50%;background:var(--hot);font-style:normal;
+  animation:blip var(--beat) ease-out infinite}
+/* play badge — only rendered on tiles that actually have a video */
+.tile .play{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.88);
+  z-index:2;width:58px;height:58px;display:grid;place-items:center;
+  border:1px solid rgba(237,234,242,.55);border-radius:50%;color:var(--bone);
+  background:rgba(8,8,11,.42);backdrop-filter:blur(3px);
+  opacity:.85;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s,background .3s;
+}
+.tile .play svg{width:19px;height:19px;margin-left:3px}
+.tile:hover .play,.tile:focus-visible .play{
+  transform:translate(-50%,-50%) scale(1);opacity:1;background:var(--hot);
+  border-color:var(--hot);color:#0A0206}
+.tile.v .play{width:48px;height:48px}
+.tile .scrub{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:3;
+  background:rgba(255,255,255,.14)}
+.tile .scrub::after{content:"";position:absolute;inset:0 100% 0 0;
+  background:var(--hot);transition:right .4s}
+.tile:hover .scrub::after,.tile:focus-visible .scrub::after{
+  animation:scrub 3.2s linear infinite}
+@keyframes scrub{from{right:100%}to{right:0}}
+
+/* ── festival pitch ─────────────────────────────────────── */
+.pitch{border:1px solid var(--line);background:
+  linear-gradient(160deg,rgba(255,46,136,.09),transparent 42%),var(--panel)}
+.pitch-in{padding:clamp(28px,4.5vw,60px)}
+.deliver{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.deliver .r{display:grid;grid-template-columns:1.5fr 2.4fr .9fr;gap:1px;background:var(--line)}
+.deliver .r>*{background:var(--panel-2);padding:16px 18px}
+.deliver .h>*{background:var(--ink);font-family:var(--label);font-weight:600;
+  text-transform:uppercase;letter-spacing:.15em;font-size:12px;color:var(--dust)}
+.deliver .what{font-family:var(--display);text-transform:uppercase;font-size:17px;line-height:1.1}
+.deliver .desc{font-size:15px;color:#C9C4D4}
+.deliver .when{font-family:var(--mono);font-size:13px;color:var(--cyan);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){
+  .deliver .r{grid-template-columns:1fr}
+  .deliver .h{display:none}
+  .deliver .when{color:var(--cyan)}
+}
+
+/* ── kit ────────────────────────────────────────────────── */
+.kit{display:grid;gap:clamp(24px,3vw,44px);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.kit h3{font-size:16px;letter-spacing:.14em;font-family:var(--label);font-weight:600;
+  color:var(--dust);text-transform:uppercase;margin-bottom:14px}
+.kit ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.kit li{display:flex;gap:11px;align-items:baseline;font-size:16px;color:#C9C4D4}
+.kit li::before{content:"";width:12px;height:1px;background:var(--hot);flex:none;
+  position:relative;top:-5px}
+
+/* ── stats ──────────────────────────────────────────────── */
+.stats{display:grid;gap:1px;background:var(--line);border-block:1px solid var(--line);
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stats div{background:var(--ink);padding:clamp(22px,3vw,32px)}
+.stats b{display:block;font-family:var(--display);font-weight:400;
+  font-size:clamp(38px,5.5vw,62px);line-height:.9;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,var(--bone),var(--dust));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stats small{font-family:var(--label);font-weight:600;text-transform:uppercase;
+  letter-spacing:.15em;font-size:12px;color:var(--dust);display:block;margin-top:10px}
+
+/* ── scrollwise ─────────────────────────────────────────── */
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr 1fr;align-items:center}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+
+/* ── contact ────────────────────────────────────────────── */
+.contact{text-align:left}
+.big-mail{
+  font-family:var(--display);text-transform:uppercase;text-decoration:none;
+  font-size:clamp(28px,6.4vw,84px);line-height:.9;letter-spacing:-.025em;
+  display:block;margin:8px 0 32px;word-break:break-word;
+  background:linear-gradient(90deg,var(--bone) 0 50%,var(--hot) 50% 100%);
+  background-size:200% 100%;background-position:0 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:background-position .5s cubic-bezier(.2,.8,.2,1);
+}
+.big-mail:hover,.big-mail:focus-visible{background-position:-100% 0}
+
+footer{border-top:1px solid var(--line);padding-block:34px;
+  display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer small,footer a{font-family:var(--label);font-weight:600;text-transform:uppercase;
+  letter-spacing:.14em;font-size:13px;color:var(--dust);text-decoration:none}
+footer a:hover{color:var(--bone)}
+.socials{display:flex;gap:22px}
+
+
+/* ── grid variants ──────────────────────────────────────── */
+.reels.three{grid-template-columns:repeat(3,1fr)}
+.reels.five{grid-template-columns:repeat(6,1fr)}
+.work.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1000px){.reels.five{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:620px){.reels.five{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+  .reels.three,.reels.five{grid-template-columns:repeat(2,1fr)}
+  .work.two{grid-template-columns:1fr}
+}
+.tile.r43{aspect-ratio:4/3}
+/* shorts carry no label — the thumbnail is the whole point */
+.tile.bare .meta{display:none}
+
+.subhead{justify-content:flex-start}
+.subhead-link{font-family:var(--label);font-weight:600;text-transform:uppercase;
+  letter-spacing:.13em;font-size:13px;color:var(--dust);text-decoration:none;
+  white-space:nowrap;flex:none;transition:color .2s}
+.subhead-link:hover{color:var(--cyan)}
+
+/* ── boyhero lockup ─────────────────────────────────────── */
+.bh-head{display:flex;align-items:center;gap:clamp(18px,2.6vw,30px);flex-wrap:wrap;
+  margin-bottom:clamp(18px,2.5vw,26px)}
+/* their mark is pure blue — too dark on this ground, so it sits on its own
+   light plate, the way a brand lockup would in a press kit */
+.bh-logo{width:clamp(150px,20vw,230px);height:auto;flex:none;
+  background:var(--bone);padding:12px 16px;box-sizing:content-box}
+#boyhero .pitch{background:
+  linear-gradient(150deg,rgba(38,54,255,.16),transparent 52%),var(--panel)}
+#boyhero .pitch-in em{font-style:italic;color:var(--bone)}
+
+/* ── scrollwise numbers + screenshots ───────────────────── */
+.sw-nums{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;
+  border:1px solid var(--line);width:fit-content}
+.sw-nums div{padding:16px 26px}
+.sw-nums div+div{border-left:1px solid var(--line)}
+.sw-nums b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,34px);
+  line-height:1;letter-spacing:-.02em;color:var(--bone);font-variant-numeric:tabular-nums}
+.sw-nums small{display:block;font-family:var(--label);font-weight:600;text-transform:uppercase;
+  letter-spacing:.15em;font-size:11px;color:var(--dust);margin-top:8px}
+
+/* scrollwise block is centred and symmetrical */
+.sw{text-align:center}
+.sw .eyebrow{justify-content:center}
+.sw .eyebrow::before{display:none}
+.sw p{margin-inline:auto}
+.sw .lede{max-width:56ch}
+.sw-nums{margin-inline:auto;justify-content:center}
+.shot{display:block;text-decoration:none;margin:clamp(30px,4vw,44px) auto 0;
+  max-width:840px;border:1px solid var(--line);background:var(--panel);overflow:hidden;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.shot:hover{border-color:var(--dust);transform:translateY(-4px)}
+/* a browser chrome bar, so the screenshot reads as "a website" */
+.shot .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;
+  background:var(--panel-2);border-bottom:1px solid var(--line)}
+.shot .bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.shot img{width:100%;display:block}
+.sw .btn{margin-top:clamp(24px,3vw,32px)}
+
+/* ── shorts channels (unused, kept for reference) ───────── */
+.channels{display:grid;gap:clamp(14px,1.8vw,20px);grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.channels{grid-template-columns:1fr}}
+.chan{
+  display:block;text-decoration:none;border:1px solid var(--line);background:var(--panel);
+  padding:clamp(22px,3vw,32px);position:relative;overflow:hidden;transition:.25s;
+}
+.chan::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,var(--hot),var(--cyan));
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.chan:hover{border-color:var(--bone)}
+.chan:hover::after,.chan:focus-visible::after{transform:scaleX(1)}
+.chan small{display:block;font-family:var(--label);font-weight:600;text-transform:uppercase;
+  letter-spacing:.16em;font-size:12px;color:var(--cyan);margin-bottom:10px}
+.chan b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;
+  font-size:clamp(21px,2.3vw,28px);line-height:1;letter-spacing:-.012em;color:var(--bone)}
+.chan .n{display:block;font-family:var(--mono);font-size:13px;color:var(--dust);margin-top:10px}
+
+/* ── lightbox player ────────────────────────────────────── */
+#lb{position:fixed;inset:0;z-index:200;display:none;background:rgba(4,4,6,.95);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:clamp(14px,4vw,44px);place-items:center}
+#lb.open{display:grid}
+.lb-box{width:min(1120px,100%)}
+.lb-frame{
+  aspect-ratio:16/9;width:min(100%,calc(74vh * 16 / 9));margin-inline:auto;
+  background:#000;border:1px solid var(--line);position:relative;
+}
+.lb-frame.v{aspect-ratio:9/16;width:min(100%,calc(74vh * 9 / 16))}
+.lb-frame.r43{aspect-ratio:4/3;width:min(100%,calc(74vh * 4 / 3))}
+.lb-bar.r43{width:min(100%,calc(74vh * 4 / 3))}
+/* Instagram's embed is a post card of variable height, not a video surface */
+.lb-frame.ig{aspect-ratio:auto;width:min(100%,440px);height:min(82vh,760px);background:#fff}
+.lb-bar.ig{width:min(100%,440px)}
+.lb-frame iframe,.lb-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.lb-bar{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;justify-content:space-between;
+  width:min(100%,calc(74vh * 16 / 9));margin:16px auto 0}
+.lb-bar.v{width:min(100%,calc(74vh * 9 / 16))}
+.lb-t{font-family:var(--display);text-transform:uppercase;font-size:clamp(19px,2.4vw,27px);
+  line-height:1;letter-spacing:-.01em;color:var(--bone)}
+.lb-t small{display:block;font-family:var(--label);font-weight:600;letter-spacing:.15em;
+  font-size:12px;color:var(--cyan);margin-bottom:6px}
+.lb-open{font-family:var(--label);font-weight:600;text-transform:uppercase;letter-spacing:.13em;
+  font-size:14px;color:var(--dust);text-decoration:none;white-space:nowrap}
+.lb-open:hover{color:var(--bone)}
+.lb-x{
+  position:absolute;top:clamp(10px,2vw,22px);right:clamp(10px,2vw,22px);
+  width:44px;height:44px;display:grid;place-items:center;cursor:pointer;
+  background:transparent;border:1px solid var(--line);color:var(--bone);
+}
+.lb-x:hover{border-color:var(--bone)}
+.lb-x svg{width:16px;height:16px}
+
+/* ── reveal on scroll ───────────────────────────────────────
+   Gated on .js so the content is visible by default. If the
+   script never runs the page still reads — it just doesn't
+   animate. Never hide content behind JS that might not fire. */
+.js .rv{opacity:0;transform:translateY(22px);
+  transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  #grain{display:none}
+}
+</style>
+
+<div id="rig"><canvas id="beams"></canvas></div>
+<div id="vig"></div>
+<div id="grain"></div>
+<div id="pulse"></div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+  <button class="lb-x" type="button" aria-label="Close video">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M2 2 14 14M14 2 2 14"/></svg>
+  </button>
+  <div class="lb-box">
+    <div class="lb-frame" id="lb-frame"></div>
+    <div class="lb-bar" id="lb-bar">
+      <span class="lb-t" id="lb-title"></span>
+      <a class="lb-open" id="lb-open" target="_blank" rel="noopener">Open original &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <nav class="nav wrap">
+    <a class="mark" href="#top"><i></i>DIMOS</a>
+    <a class="lnk" href="#work">Work</a>
+    <a class="lnk" href="#boyhero">Boyhero</a>
+    <a class="lnk" href="#shorts">Shorts</a>
+    <a class="lnk" href="#kit">Kit</a>
+    <a class="lnk keep" href="cv.pdf">CV</a>
+    <a class="lnk keep" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ════ HERO ════ -->
+  <section class="hero wrap">
+    <div class="status"><b></b>Open for work &mdash; 2026</div>
+    <h1 class="wordmark">
+      <span class="split" data-t="VIDEO">VIDEO</span>
+      <span class="b">GRAPHER</span>
+      <span class="split" data-t="&amp; EDITOR">&amp; EDITOR</span>
+    </h1>
+    <div class="hero-foot">
+      <p class="lede">
+        I make video for companies, creators and events &mdash; brand films, corporate,
+        campaign content, long-form series and social. Shot end to end, cut to hold
+        attention, and built to work everywhere you post it.
+        <span class="dim">Athens, Greece &middot; available worldwide.</span>
+      </p>
+      <div class="cta">
+        <a class="btn hot" href="#work">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.8 14 8 3 14.2z"/></svg>
+          See the work
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ TICKER ════ -->
+  <div class="ticker" aria-hidden="true">
+    <span class="row">
+      <em>Brand films</em><em>Corporate</em><em>Campaign content</em><em>Event coverage</em>
+      <em>Reels &amp; shorts</em><em>Premiere Pro</em><em>After Effects</em><em>Colour</em>
+      <em>Sound design</em><em>Product</em><em>Interviews</em><em>Aftermovies</em>
+      <em>Social content</em><em>Motion graphics</em><em>Same-day edits</em>
+    </span><span class="row">
+      <em>Brand films</em><em>Corporate</em><em>Campaign content</em><em>Event coverage</em>
+      <em>Reels &amp; shorts</em><em>Premiere Pro</em><em>After Effects</em><em>Colour</em>
+      <em>Sound design</em><em>Product</em><em>Interviews</em><em>Aftermovies</em>
+      <em>Social content</em><em>Motion graphics</em><em>Same-day edits</em>
+    </span>
+  </div>
+
+  <!-- ════ STATS ════ -->
+  <div class="stats wrap rv" style="width:100%;--col:100%">
+    <div><b>4</b><small>Years shooting &amp; cutting</small></div>
+    <div><b>50+</b><small>Brands, creators &amp; events</small></div>
+    <div><b>1000+</b><small>Videos shot, cut &amp; delivered</small></div>
+  </div>
+
+  <!-- ════ WORK — first thing after the hero ════ -->
+  <section class="wrap" id="work">
+    <p class="eyebrow">The reel</p>
+    <h2>Selected<br>work</h2>
+    <p class="lede" style="margin-bottom:6px">
+      Every frame below plays right here. Nothing links out.
+    </p>
+
+    <div class="subhead rv"><h3>Events, brands &amp; influencers</h3></div>
+    <div class="reels three rv" id="verts-grid"></div>
+
+    <div class="subhead rv"><h3>Films &amp; long form</h3></div>
+    <div class="work rv" id="films-grid"></div>
+  </section>
+
+  <!-- ════ BOYHERO ════ -->
+  <section class="wrap" id="boyhero">
+    <div class="pitch rv">
+      <div class="pitch-in">
+        <div class="bh-head">
+          <img class="bh-logo" src="img/boyhero-logo.svg" alt="Boyhero">
+          <p class="eyebrow" style="margin:0">Ongoing client</p>
+        </div>
+        <p class="lede" style="max-width:58ch;margin-top:22px">
+          A running series &mdash; the <em>Castings</em> episodes and <em>Confessions</em>, plus the
+          backstage film. Fast, repeatable cutting for the episodes; a slower, warmer,
+          old-film treatment for the backstage piece.
+        </p>
+        <div class="reels three" id="bh-tall" style="margin-top:34px"></div>
+        <div class="work two" id="bh-wide" style="margin-top:20px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ SHORTS ════ -->
+  <section class="wrap" id="shorts">
+    <p class="eyebrow">Ongoing</p>
+    <h2>I cut the shorts</h2>
+    <p class="lede" style="margin-bottom:10px;max-width:58ch">
+      Four channels running continuously. These play here too &mdash; pick any one.
+    </p>
+
+    <div class="subhead rv"><h3>Orfeas Genkianidis</h3>
+      <a class="subhead-link" href="https://www.youtube.com/@OrfeasGenki/shorts" target="_blank" rel="noopener">@OrfeasGenki &#8599;</a></div>
+    <div class="reels five rv" id="sh-orfeas"></div>
+
+    <div class="subhead rv"><h3>Fipster</h3>
+      <a class="subhead-link" href="https://www.youtube.com/@Fipsterr/shorts" target="_blank" rel="noopener">@Fipsterr &#8599;</a></div>
+    <div class="reels five rv" id="sh-fipster"></div>
+
+    <div class="subhead rv"><h3>Raw House</h3>
+      <a class="subhead-link" href="https://www.youtube.com/@rawhouseathens/shorts" target="_blank" rel="noopener">@rawhouseathens &#8599;</a></div>
+    <div class="reels five rv" id="sh-rawhouse"></div>
+
+    <div class="subhead rv"><h3>Vasalos</h3>
+      <a class="subhead-link" href="https://www.youtube.com/@Vasalos89/shorts" target="_blank" rel="noopener">@Vasalos89 &#8599;</a></div>
+    <div class="reels five rv" id="sh-vasalos"></div>
+  </section>
+
+  <!-- ════ SCROLLWISE ════ -->
+  <section class="wrap sw" id="scrollwise">
+    <p class="eyebrow">Also</p>
+    <h2>Scrollwise<br>Media</h2>
+    <p class="lede">My studio &mdash; where the solo camera work turns into a system.
+      Strategy, volume production and a content engine for brands and creators who need
+      to post every week, not once a quarter.</p>
+    <div class="sw-nums rv">
+      <div><b>+20k</b><small>Followers</small></div>
+      <div><b>+400k</b><small>Likes</small></div>
+      <div><b>+30m</b><small>Views</small></div>
+    </div>
+    <a class="shot rv" href="https://www.scrollwise.gr/" target="_blank" rel="noopener">
+      <span class="bar"><i></i><i></i><i></i></span>
+      <img src="img/scrollwise-1.jpg" alt="scrollwise.gr" loading="lazy">
+    </a>
+    <a class="btn" href="https://www.scrollwise.gr/" target="_blank" rel="noopener">scrollwise.gr &#8599;</a>
+  </section>
+
+  <!-- ════ SERVICES ════ -->
+  <section class="wrap" id="services">
+    <p class="eyebrow">What I do</p>
+    <h2>I shoot it.<br>I cut it.</h2>
+    <div class="svc rv">
+      <article>
+        <h3>Brand &amp; Commercial</h3>
+        <p>Films that make a company look like itself, only sharper. Concept, shoot and post &mdash; product, service, founder story, recruitment, the lot.</p>
+        <ul><li>Concept</li><li>Direction</li><li>Product</li><li>Interview</li><li>Delivery</li></ul>
+      </article>
+      <article>
+        <h3>Creator &amp; Social</h3>
+        <p>Vertical-first content built around hook, retention and repost &mdash; not a 9:16 crop of the wide cut. Made at the volume posting actually demands.</p>
+        <ul><li>Reels / Shorts</li><li>Hook-first</li><li>Captions</li><li>Volume delivery</li></ul>
+      </article>
+      <article>
+        <h3>Events &amp; Live</h3>
+        <p>Coverage end to end &mdash; the room, the crowd, the moment it turns. I move light, work fast, and turn it around while it still matters.</p>
+        <ul><li>Multi-cam</li><li>Low light</li><li>Gimbal</li><li>Same-day edits</li></ul>
+      </article>
+      <article>
+        <h3>Edit &amp; Post</h3>
+        <p>Where most of it is won. Pacing that holds, colour that survives a big screen, sound design that makes a phone speaker feel loud.</p>
+        <ul><li>Premiere</li><li>After Effects</li><li>Colour</li><li>Sound</li></ul>
+      </article>
+    </div>
+  </section>
+
+
+
+  <!-- ════ KIT ════ -->
+  <section class="wrap" id="kit">
+    <p class="eyebrow">Kit &amp; stack</p>
+    <h2>What I<br>work with</h2>
+    <div class="kit rv">
+      <div>
+        <h3>Camera</h3>
+        <ul>
+          <li>Mirrorless full-frame body + backup</li>
+          <li>Wide zoom for coverage &amp; movement</li>
+          <li>Telephoto zoom for compression &amp; detail</li>
+          <li>Gimbal + on-body stabilisation</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Post</h3>
+        <ul>
+          <li>Adobe Premiere Pro</li>
+          <li>After Effects</li>
+          <li>CapCut</li>
+          <li>ElevenLabs</li>
+          <li>Epidemic Sound</li>
+        </ul>
+      </div>
+      <div>
+        <h3>On site</h3>
+        <ul>
+          <li>Same-day edit rig — cut on location</li>
+          <li>Dual-slot recording, no single point of failure</li>
+          <li>Backed up twice before I leave</li>
+          <li>Comfortable in crowds and long days</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Languages</h3>
+        <ul>
+          <li>Greek — native</li>
+          <li>English — fluent</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════ CONTACT ════ -->
+  <section class="wrap contact" id="contact">
+    <p class="eyebrow">Book me</p>
+    <h2 style="margin-bottom:6px">What are we<br>making?</h2>
+    <a class="big-mail" href="mailto:dimostzo@gmail.com?subject=Video%20enquiry">dimostzo@gmail.com</a>
+    <div class="cta">
+      <a class="btn hot" href="mailto:dimostzo@gmail.com?subject=Video%20enquiry">Send a brief</a>
+      <a class="btn" href="https://www.instagram.com/dimos_tzo/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <small>&copy; <span id="yr">2026</span> Dimos &mdash; Videographer &amp; Editor</small>
+    <div class="socials">
+      <a href="https://www.instagram.com/dimos_tzo/" target="_blank" rel="noopener">@dimos_tzo</a>
+      <a href="https://www.instagram.com/scrollwisemedia/" target="_blank" rel="noopener">@scrollwisemedia</a>
+      <a href="mailto:dimostzo@gmail.com">Email</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* ══════════════════════════════════════════════════════════
+/* ══════════════════════════════════════════════════════════
+   ▶ EDIT — YOUR WORK
+
+   Instagram's embed will not play inline and gives no thumbnail,
+   so those pieces are served from this site instead:
+     video/<id>.mp4   the film itself (web-encoded, plays natively)
+     img/<id>.jpg     a poster frame pulled from that video
+   Both were produced by  python3 fetch_media.py  — re-run it if
+   you add Instagram links to the lists below.
+
+   YouTube needs none of that: paste the watch/shorts link and it
+   plays in the lightbox and pulls its own thumbnail.
+
+   Fields:
+     name   : big label on the tile        tag  : small label above it
+     url    : video/x.mp4  OR a YouTube link
+     poster : still shown before play      link : "open original" target
+     ratio  : "16x9" | "9x16" | "4x3"      tc   : timecode badge (cosmetic)
+   ══════════════════════════════════════════════════════════ */
+
+var IG = function(id){ return "https://www.instagram.com/reel/" + id + "/"; };
+var IGP = function(id){ return "https://www.instagram.com/p/" + id + "/"; };
+/* poster = the cover Instagram itself shows on the profile grid, which is the
+   frame the client chose. img/<id>.jpg (lifted from the video) is the fallback. */
+function local(id, ratio){
+  return {url:"video/"+id+".mp4", poster:"img/cover-"+id+".jpg",
+          poster2:"img/"+id+".jpg", ratio:ratio||"9x16"};
+}
+
+/* ── landscape: the long-form YouTube work ──────────────── */
+var FILMS = [
+  Object.assign({name:"Raw House", tag:"24 Hours With — Gio Kay",   tc:"01:00:04:12", ratio:"16x9",
+    url:"https://www.youtube.com/watch?v=JoLdBLfmzbw"},{}),
+  {name:"Raw House", tag:"24 Hours With — Angeliki Manousaki", tc:"01:02:17:03", ratio:"16x9",
+    url:"https://www.youtube.com/watch?v=_qNLXQGjRPQ"},
+  {name:"Raw House", tag:"24 Hours With — Super Mario", tc:"01:04:41:19", ratio:"16x9",
+    url:"https://www.youtube.com/watch?v=HlmbWpGJjuI"},
+  {name:"Raw House", tag:"Bieberchella — special guest", tc:"01:07:22:08", ratio:"16x9",
+    url:"https://www.youtube.com/watch?v=HI3TBoabHnk"},
+  {name:"Orfeas Genkianidis", tag:"Summer Vlog #8 — Sifnos", tc:"01:09:55:21", ratio:"16x9",
+    url:"https://www.youtube.com/watch?v=YDhv3raMW4I"},
+  {name:"Orfeas Genkianidis", tag:"Summer Vlog #5 — Leonidio", tc:"01:11:30:06", ratio:"16x9",
+    url:"https://www.youtube.com/watch?v=Nj71tdL1McE"},
+  {name:"Orfeas Genkianidis", tag:"Feature — naturist hotel", tc:"01:13:12:14", ratio:"16x9",
+    url:"https://www.youtube.com/watch?v=MsgdhPbbbdo"},
+  Object.assign({name:"Istioploikos", tag:"All day, all moods", tc:"01:15:04:02",
+    link:IG("DTP7yNRiCbz")}, local("DTP7yNRiCbz","16x9"))
+];
+
+/* ── vertical: events, brands & artists ─────────────────── */
+var VERTS = [
+  Object.assign({name:"Feidiou Street Party", tag:"Vol.2 — event film", tc:"00:01:02:18",
+    link:IGP("DYppevhCr8f")}, local("DYppevhCr8f")),
+  Object.assign({name:"Christos Mastoras", tag:"Eurovision — backstage", tc:"00:01:57:05",
+    link:IG("DU_PWlvDS8-")}, local("DU_PWlvDS8-")),
+  Object.assign({name:"Yiorgos Karavas", tag:"Skinos — golden hour", tc:"00:00:37:12",
+    link:IGP("DbdsosOCgti")}, local("DbdsosOCgti")),
+  Object.assign({name:"Angeliki Tsoukala", tag:"Launch event", tc:"00:00:58:11",
+    link:IGP("DZ7yqXiKgoa")}, local("DZ7yqXiKgoa")),
+  Object.assign({name:"Sugarskn", tag:"Product launch", tc:"00:02:37:20",
+    link:IG("DQjMbTYjUDr")}, local("DQjMbTYjUDr")),
+  Object.assign({name:"Naughty Dogs", tag:"Brand film", tc:"00:00:49:09",
+    link:IGP("DZ7D-jpotSi")}, local("DZ7D-jpotSi"))
+];
+
+/* ── Boyhero ────────────────────────────────────────────── */
+var BH_TALL = [
+  Object.assign({name:"Castings", tag:"Episode", tc:"00:04:16:02",
+    link:IG("DXop-1qjCE7")}, local("DXop-1qjCE7")),
+  Object.assign({name:"Castings", tag:"Episode 4", tc:"00:04:02:07",
+    link:IG("DX86ZFNMNrD")}, local("DX86ZFNMNrD")),
+  Object.assign({name:"Castings", tag:"Episode", tc:"00:04:13:14",
+    link:IG("DYR7cizs-YC")}, local("DYR7cizs-YC"))
+];
+var BH_WIDE = [
+  Object.assign({name:"Confessions", tag:"Episode 1", tc:"00:02:17:19",
+    link:IG("Dbs1KiusXM1")}, local("Dbs1KiusXM1","4x3")),
+  Object.assign({name:"Backstage", tag:"Filmed &amp; edited — film look", tc:"00:04:22:01",
+    link:IG("DZU97fMCado")}, local("DZU97fMCado","4x3"))
+];
+
+/* ── shorts, per channel (YouTube plays + thumbnails itself) ─ */
+function yt(id){ return {name:"", tag:"", tc:"", ratio:"9x16",
+  url:"https://www.youtube.com/shorts/"+id}; }
+var SHORTS = {
+  "sh-orfeas":  ["qXq16bKHoLk","8o31ZBMwF_k","kgb375PXlXo","_Z8StaFAbHA","gEEAQs16ruY","wawiVvj4QGM"].map(yt),
+  "sh-fipster": ["hcfBjZ9Ov2E","lOlKSMVHHnE","bjfWg3xHTk4","Uaup-bZk7hI","X-RW_Nw0IiY","RyQ0WjLO-YM"].map(yt),
+  "sh-rawhouse":["ELHv6_G6JTo","pOHjQ0zjU_I","N8OziqOF2MU","EwDPmbPv1_Y","zWDryTbVb2U","cD9aAZxcZxs"].map(yt),
+  "sh-vasalos": ["zw1k1ibBOjI","LAqZSuAev5s","eo1MgCtkFBE","ixMwT_ddEYM","xtNWLB70p0g","o5DfVU-UFA4"].map(yt)
+};
+
+/* ── work out what a link actually is ───────────────────── */
+function parse(url){
+  if(!url) return null;
+  var m;
+  if((m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/))){
+    return {kind:"youtube", id:m[1],
+      embed:"https://www.youtube-nocookie.com/embed/"+m[1]+"?autoplay=1&rel=0&modestbranding=1",
+      thumb:"https://i.ytimg.com/vi/"+m[1]+"/maxresdefault.jpg"};
+  }
+  if((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))){
+    return {kind:"vimeo", id:m[1], embed:"https://player.vimeo.com/video/"+m[1]+"?autoplay=1"};
+  }
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(url)) return {kind:"file", src:url};
+  /* keep the original segment — a /p/ post embedded as /reel/ can 404 */
+  if((m = url.match(/instagram\.com\/(reel|reels|p|tv)\/([\w-]+)/))){
+    var seg = m[1] === "reels" ? "reel" : m[1];
+    return {kind:"instagram", id:m[2],
+      embed:"https://www.instagram.com/"+seg+"/"+m[2]+"/embed/"};
+  }
+  return {kind:"link"};
+}
+
+var RATIO_CLASS = {"9x16":" v", "4x3":" r43", "16x9":""};
+
+/* ── build a tile ───────────────────────────────────────── */
+function tile(w){
+  var media = parse(w.url);
+  var a = document.createElement("a");
+  a.className = "tile" + (RATIO_CLASS[w.ratio] || "") + (w.name ? "" : " bare");
+  a.href = w.link || w.url || "#";
+  a.setAttribute("aria-label", (media ? "Play " : "") + (w.name || w.tag || "video"));
+
+  if(media && media.kind !== "link"){
+    a.addEventListener("click", function(e){ e.preventDefault(); open(w, media); });
+  }else if(/^https?:/.test(a.href)){ a.target = "_blank"; a.rel = "noopener"; }
+
+  var p = document.createElement("div");
+  p.className = "poster";
+  var poster = w.poster || (media && media.thumb) || "";
+  if(poster){
+    p.style.cssText = "background-image:url('" + poster + "');background-size:cover;background-position:center";
+    if(w.poster2){
+      var alt = new Image();
+      alt.onerror = function(){ p.style.backgroundImage = "url('" + w.poster2 + "')"; };
+      alt.src = poster;
+    }
+    if(media && media.kind === "youtube" && !w.poster){
+      /* maxresdefault doesn't exist for every upload — fall back quietly */
+      var probe = new Image();
+      probe.onerror = function(){
+        p.style.backgroundImage = "url('https://i.ytimg.com/vi/"+media.id+"/hqdefault.jpg')";
+      };
+      probe.src = media.thumb;
+    }
+  }else{
+    var h = w.hue || 300, h2 = (h + 150) % 360;
+    p.style.background =
+      "radial-gradient(70% 50% at 26% 20%,hsl("+h+" 88% 46% / .42),transparent 64%)," +
+      "conic-gradient(from 210deg at 50% 125%,hsl("+h+" 55% 11%),#08080B 48%,hsl("+h2+" 48% 10%))";
+  }
+  a.appendChild(p);
+
+  a.insertAdjacentHTML("beforeend",
+    (media ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.2 13 8l-9 5.8z"/></svg></span>' : "") +
+    (w.tc ? '<span class="tc">' + w.tc + '</span>' : "") +
+    (w.name ? '<span class="meta"><span class="tag">' + w.tag + '</span>' +
+              '<span class="name">' + w.name + '</span></span>' : "") +
+    '<span class="scrub"></span>');
+  return a;
+}
+
+function fill(id, list){
+  var host = document.getElementById(id);
+  if(!host) return;
+  list.forEach(function(w){ host.appendChild(tile(w)); });
+}
+fill("films-grid", FILMS);
+fill("verts-grid", VERTS);
+fill("bh-tall", BH_TALL);
+fill("bh-wide", BH_WIDE);
+Object.keys(SHORTS).forEach(function(k){ fill(k, SHORTS[k]); });
+
+
+/* ── the lightbox ───────────────────────────────────────── */
+var lb      = document.getElementById("lb"),
+    lbFrame = document.getElementById("lb-frame"),
+    lbBar   = document.getElementById("lb-bar"),
+    lbTitle = document.getElementById("lb-title"),
+    lbOpen  = document.getElementById("lb-open"),
+    lbX     = lb.querySelector(".lb-x"),
+    lastFocus = null;
+
+function open(w, media){
+  lastFocus = document.activeElement;
+  var shape = media.kind === "instagram" ? " ig" : (RATIO_CLASS[w.ratio] || "");
+  lbFrame.className = "lb-frame" + shape;
+  lbBar.className   = "lb-bar"   + shape;
+  lbTitle.innerHTML = (w.tag ? '<small>' + w.tag + '</small>' : "") + (w.name || "");
+  var orig = w.link || w.url;
+  lbOpen.href = orig;
+  lbOpen.style.display = /^https?:/.test(orig) ? "" : "none";
+
+  if(media.kind === "file"){
+    lbFrame.innerHTML = "";
+    var v = document.createElement("video");
+    v.src = media.src; v.controls = true; v.autoplay = true;
+    v.playsInline = true; v.setAttribute("playsinline","");
+    v.preload = "auto";
+    if(w.poster) v.poster = w.poster;
+    lbFrame.appendChild(v);
+    /* autoplay can be refused; the controls are already there either way */
+    var pr = v.play(); if(pr && pr.catch) pr.catch(function(){});
+  }else{
+    var f = document.createElement("iframe");
+    f.src = media.embed;
+    f.allow = "accelerated-destination; autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.setAttribute("loading","lazy");
+    f.title = w.client + " — " + w.tag;
+    lbFrame.innerHTML = "";
+    lbFrame.appendChild(f);
+  }
+
+  lb.hidden = false;
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+  lbX.focus();
+}
+
+function close(){
+  lb.classList.remove("open");
+  lb.hidden = true;
+  lbFrame.innerHTML = "";          /* stops playback dead */
+  document.body.style.overflow = "";
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+lbX.addEventListener("click", close);
+lb.addEventListener("click", function(e){ if(e.target === lb) close(); });
+addEventListener("keydown", function(e){
+  if(e.key === "Escape" && lb.classList.contains("open")) close();
+});
+
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ── scroll reveal ──────────────────────────────────────── */
+if("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  },{threshold:.12, rootMargin:"0px 0px -8%"});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+}
+/* Belt and braces: whatever happens above, nothing stays hidden. */
+setTimeout(function(){
+  document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+}, 2500);
+
+/* ── grain (generated, so nothing is fetched) ───────────── */
+(function(){
+  var s = 128, c = document.createElement("canvas");
+  c.width = c.height = s;
+  var x = c.getContext("2d"), d = x.createImageData(s,s), q = d.data;
+  for(var i=0;i<q.length;i+=4){
+    var v = (Math.random()*255)|0;
+    q[i]=q[i+1]=q[i+2]=v; q[i+3]=255;
+  }
+  x.putImageData(d,0,0);
+  document.documentElement.style.setProperty("--grain","url("+c.toDataURL()+")");
+})();
+
+if(reduced) return;
+
+/* ── 128 BPM clock → the top hairline ticks on the beat ─── */
+var BPM = 128, beatMs = 60000/BPM, t0 = performance.now();
+var pulse = document.getElementById("pulse");
+
+/* ── light rig: beams sweeping across the back wall ─────── */
+var cv = document.getElementById("beams"), g = cv.getContext("2d"), W=0, H=0, dpr=1;
+function size(){
+  dpr = Math.min(devicePixelRatio||1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W*dpr; cv.height = H*dpr;
+  g.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener("resize", size, {passive:true});
+size();
+
+var BEAMS = [
+  {x:.14, hue:328, spd: .55, w:.20, phase:0},
+  {x:.38, hue:192, spd:-.34, w:.15, phase:1.7},
+  {x:.63, hue:280, spd: .42, w:.24, phase:3.1},
+  {x:.88, hue:328, spd:-.61, w:.13, phase:4.6}
+];
+
+function draw(now){
+  var t = (now - t0)/1000;
+  var beat = (now - t0)/beatMs;
+  var frac = beat - Math.floor(beat);
+  var kick = Math.pow(1 - frac, 3);              /* 0..1, snaps on each beat */
+
+  /* top hairline: scales in on the beat */
+  pulse.style.transform = "scaleY(" + (0.5 + kick*2.2) + ")";
+  pulse.style.opacity = 0.35 + kick*0.55;
+
+  g.clearRect(0,0,W,H);
+  g.globalCompositeOperation = "lighter";
+  /* Blur is what turns a filled polygon into light. Without it the
+     beams read as hard-edged columns. Scaled to width so it holds
+     up on phones and on a 4K display alike. */
+  g.filter = "blur(" + Math.max(28, W*0.035) + "px)";
+
+  for(var i=0;i<BEAMS.length;i++){
+    var b = BEAMS[i];
+    var sway = Math.sin(t*b.spd + b.phase);
+    var ox = (b.x + sway*0.13) * W;              /* origin, up top */
+    var tx = (b.x - sway*0.42) * W;              /* target, down low */
+    var halfW = b.w * W * (0.5 + kick*0.5);
+    var alpha = 0.10 + kick*0.10;
+
+    /* fades out down the beam, so the "source" stays at the top */
+    var grad = g.createLinearGradient(ox, -H*0.12, tx, H*0.95);
+    grad.addColorStop(0,   "hsla("+b.hue+",100%,66%,"+alpha*1.9+")");
+    grad.addColorStop(0.35,"hsla("+b.hue+",100%,60%,"+alpha+")");
+    grad.addColorStop(1,   "hsla("+b.hue+",100%,54%,0)");
+
+    g.fillStyle = grad;
+    g.beginPath();
+    g.moveTo(ox - 10, -H*0.12);
+    g.lineTo(ox + 10, -H*0.12);
+    g.lineTo(tx + halfW, H*1.05);
+    g.lineTo(tx - halfW, H*1.05);
+    g.closePath();
+    g.fill();
+  }
+  g.filter = "none";
+  g.globalCompositeOperation = "source-over";
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+})();
+</script>

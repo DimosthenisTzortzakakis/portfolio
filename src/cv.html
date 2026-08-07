@@ -1,0 +1,215 @@
+<!--
+  ═══════════════════════════════════════════════════════════════
+  DIMOS — CV. One A4 page.
+
+  Deliberately NOT the website: white, editorial, greyscale, no
+  display face and no accent colour. The work supplies all the
+  colour on the page. Renders to cv.pdf.
+
+  The images are the covers Instagram shows on each client's own
+  profile grid (img/cover-<id>.jpg, fetched by fetch_media.py) —
+  the frame the client chose, not one I picked.
+
+  EDIT YOUR DETAILS: search for  ▶ EDIT
+  Rebuild:  python3 build.py && python3 pdf.py
+  ═══════════════════════════════════════════════════════════════
+-->
+<meta charset="utf-8">
+<title>Dimos &mdash; Videographer &amp; Editor &mdash; CV</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+@@FONTS@@
+
+:root{
+  --paper:#FFFFFF;
+  --ink:#101014;
+  --mid:#55525C;
+  --mute:#95929C;
+  --rule:#E2E0E6;
+
+  --text:'Barlow',system-ui,-apple-system,sans-serif;
+  --label:'Barlow Condensed','Barlow',system-ui,sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#6E6B75;font-family:var(--text);color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+
+.page{
+  width:210mm;height:297mm;margin:0 auto;position:relative;overflow:hidden;
+  background:var(--paper);
+  padding:16mm 15mm 13mm;
+  display:flex;flex-direction:column;
+  font-size:9.4pt;line-height:1.5;
+}
+
+/* ── masthead ───────────────────────────────────────────── */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:10mm}
+.name{
+  font-family:var(--text);font-weight:600;font-size:27pt;line-height:.95;
+  letter-spacing:-.035em;margin:0;color:var(--ink);
+}
+.name span{display:block;font-family:var(--label);font-weight:600;font-size:9.5pt;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-top:2.6mm}
+.meta{text-align:right;font-family:var(--label);font-weight:500;font-size:9pt;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--mid);line-height:1.65}
+.meta a{color:var(--mid);text-decoration:none}
+.meta b{color:var(--ink);font-weight:600}
+
+.rule{height:1px;background:var(--ink);margin:5mm 0 0}
+.rule.thin{background:var(--rule)}
+
+/* ── the one sentence ───────────────────────────────────── */
+.lede{
+  font-size:13pt;line-height:1.34;font-weight:400;color:var(--ink);
+  margin:6mm 0 0;max-width:52ch;letter-spacing:-.005em;
+}
+.lede b{font-weight:600}
+
+/* ── the picture band — the centrepiece ─────────────────── */
+.band{display:grid;grid-template-columns:repeat(6,1fr);gap:1.8mm;margin-top:7mm}
+.band figure{margin:0;aspect-ratio:9/16;overflow:hidden;background:#F2F1F4}
+.band img{width:100%;height:100%;object-fit:cover;display:block}
+.bandcap{display:flex;justify-content:space-between;margin-top:2mm;
+  font-family:var(--label);font-weight:500;font-size:7.6pt;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute)}
+
+/* ── three quiet columns ────────────────────────────────── */
+.cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0 9mm;margin-top:8mm}
+h2{
+  font-family:var(--label);font-weight:600;font-size:8pt;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--mute);margin:0 0 2.5mm;
+  padding-bottom:1.6mm;border-bottom:1px solid var(--rule);
+}
+.cols ul{margin:0;padding:0;list-style:none;display:grid;gap:1.3mm}
+.cols li{font-size:9.2pt;color:var(--mid)}
+.cols li b{color:var(--ink);font-weight:600}
+.grp{font-family:var(--label);font-weight:600;font-size:7.4pt;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin:3mm 0 1mm}
+.grp:first-child{margin-top:0}
+.names{font-size:9.2pt;color:var(--ink);font-weight:600;line-height:1.5;
+  display:flex;flex-wrap:wrap}
+/* each name is atomic — never let a client's name break across lines */
+.names span{white-space:nowrap}
+.names span:not(:last-child)::after{content:"/";color:var(--mute);font-weight:400;
+  margin:0 1.5mm}
+
+/* ── selected work ──────────────────────────────────────── */
+.work{margin-top:8mm}
+.work .r{display:grid;grid-template-columns:36mm 1fr auto;gap:0 5mm;
+  align-items:baseline;padding:2.1mm 0;border-bottom:1px solid var(--rule)}
+.work .r:first-of-type{border-top:1px solid var(--rule)}
+.work .c{font-weight:600;color:var(--ink);font-size:9.4pt}
+.work .d{font-size:9pt;color:var(--mid)}
+.work .role{font-family:var(--label);font-weight:600;font-size:7.8pt;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--mute);white-space:nowrap}
+
+/* ── foot ───────────────────────────────────────────────── */
+.foot{margin-top:auto;padding-top:6mm;display:flex;justify-content:space-between;
+  align-items:flex-end;gap:8mm;border-top:1px solid var(--ink)}
+.foot .l{font-family:var(--label);font-weight:600;font-size:8pt;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--mute)}
+.foot .r{font-family:var(--label);font-weight:600;font-size:8pt;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink);text-align:right}
+.foot a{color:inherit;text-decoration:none}
+
+@page{size:A4;margin:0}
+@media print{ body{background:none} .page{margin:0;box-shadow:none} }
+@media screen{ body{padding:16px 0} .page{box-shadow:0 20px 70px rgba(0,0,0,.4)} }
+</style>
+
+<div class="page">
+
+  <!-- ════ MASTHEAD ════ -->
+  <header class="top">
+    <!-- ▶ EDIT: surname -->
+    <h1 class="name">Dimos<span>Videographer &amp; Video Editor</span></h1>
+    <!-- ▶ EDIT: email / phone / city -->
+    <div class="meta">
+      <div><b>dimostzo@gmail.com</b></div>
+      <div>Athens, Greece</div>
+      <div><a href="https://www.instagram.com/dimos_tzo/">@dimos_tzo</a></div>
+    </div>
+  </header>
+  <div class="rule"></div>
+
+  <p class="lede">
+    Four years shooting and cutting for <b>brands, creators and events</b> &mdash;
+    long-form series, corporate and campaign films, casting content and social.
+    I take a job from concept to delivery. Founder of <b>Scrollwise Media</b>.
+  </p>
+
+  <!-- ════ THE WORK, AS PICTURES ════ -->
+  <div class="band">
+    <figure><img src="img/cover-DU_PWlvDS8-.jpg" alt=""></figure>
+    <figure><img src="img/cover-DbdsosOCgti.jpg" alt=""></figure>
+    <figure><img src="img/cover-DZ7yqXiKgoa.jpg" alt=""></figure>
+    <figure><img src="img/cover-DQjMbTYjUDr.jpg" alt=""></figure>
+    <figure><img src="img/cover-DYppevhCr8f.jpg" alt=""></figure>
+    <figure><img src="img/cover-DZ7D-jpotSi.jpg" alt=""></figure>
+  </div>
+  <div class="bandcap">
+    <span>Mastoras &middot; Karavas &middot; Tsoukala &middot; Sugarskn &middot; Feidiou St. Party &middot; Naughty Dogs</span>
+    <span>Selected 2025&ndash;26</span>
+  </div>
+
+  <!-- ════ THREE COLUMNS ════ -->
+  <div class="cols">
+    <div>
+      <h2>Clients</h2>
+      <div class="grp">Brands &amp; companies</div>
+      <div class="names"><span>Raw House</span><span>Boyhero</span><span>Istioploikos</span><span>Naughty Dogs</span><span>Sugarskn</span><span>Gingerbread Bae</span></div>
+      <div class="grp">Creators</div>
+      <div class="names"><span>Orfeas Genkianidis</span><span>Fipster</span><span>Vasalos</span><span>Angeliki Tsoukala</span><span>Yiorgos Karavas</span></div>
+      <div class="grp">Artists</div>
+      <div class="names"><span>Christos Mastoras</span></div>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul>
+        <li>Brand &amp; corporate films</li>
+        <li>Campaign content</li>
+        <li>Event &amp; live coverage</li>
+        <li>Long-form series</li>
+        <li>Reels &amp; shorts</li>
+        <li>Colour &amp; sound design</li>
+        <li>Same-day edits</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tools &amp; kit</h2>
+      <ul>
+        <li>Adobe Premiere Pro</li>
+        <li>After Effects</li>
+        <li>CapCut</li>
+        <li>ElevenLabs</li>
+        <li>Epidemic Sound</li>
+        <li>Full-frame body + zooms</li>
+        <li>Gimbal, on-location rig</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ════ SELECTED WORK ════ -->
+  <div class="work">
+    <h2 style="border:0;padding:0;margin-bottom:2mm">Selected work</h2>
+    <div class="r"><span class="c">Raw House</span><span class="d">&ldquo;24 Hours With&rdquo; series &amp; Bieberchella &mdash; long form</span><span class="role">shot &amp; cut</span></div>
+    <div class="r"><span class="c">Boyhero</span><span class="d">Castings, Confessions, backstage film</span><span class="role">shot &amp; cut</span></div>
+    <div class="r"><span class="c">Orfeas Genkianidis</span><span class="d">Summer Vlogs &amp; features</span><span class="role">shot &amp; cut</span></div>
+    <div class="r"><span class="c">Christos Mastoras</span><span class="d">Eurovision Greek final &mdash; backstage</span><span class="role">edited</span></div>
+    <div class="r"><span class="c">Istioploikos</span><span class="d">All-day venue film</span><span class="role">shot &amp; cut</span></div>
+    <div class="r"><span class="c">Shorts, ongoing</span><span class="d">Orfeas Genkianidis, Fipster, Raw House, Vasalos</span><span class="role">edited</span></div>
+  </div>
+
+  <!-- ════ FOOT ════ -->
+  <div class="foot">
+    <span class="l">Greek native &middot; English fluent &middot; full reel on request</span>
+    <span class="r"><a href="https://www.instagram.com/dimos_tzo/">instagram.com/dimos_tzo</a></span>
+  </div>
+
+</div>

@@ -356,27 +356,27 @@ header{position:sticky;top:0;z-index:50;
 .two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr 1fr;align-items:center}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
 
-/* &#9472;&#9472; about &#8212; a short aside, not a section &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-#about{padding-block:clamp(40px,5vw,68px)}
-.me{display:flex;align-items:center;gap:clamp(18px,2.6vw,30px);max-width:660px}
-.me figure{margin:0;width:clamp(96px,11vw,132px);flex:none;aspect-ratio:4/5;
+/* &#9472;&#9472; contact + the about note, side by side &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
+.ct{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:clamp(30px,5vw,72px);align-items:end}
+@media(max-width:900px){.ct{grid-template-columns:1fr;gap:52px;align-items:start}}
+.ct-me{display:flex;gap:clamp(16px,1.8vw,22px);align-items:flex-start}
+.ct-me figure{margin:0;width:clamp(92px,9vw,116px);flex:none;aspect-ratio:4/5;
   overflow:hidden;border:1px solid var(--line);background:var(--panel);position:relative}
-.me figure::after{content:"";position:absolute;inset:0;pointer-events:none;
+.ct-me figure::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(200deg,rgba(255,46,136,.16),transparent 52%)}
-.me img{width:100%;height:100%;object-fit:cover;display:block}
-.me .eyebrow{margin-bottom:10px}
-.me p{margin:0;font-size:16px;line-height:1.55;max-width:46ch}
-.me p b{color:var(--bone);font-weight:600}
-@media(max-width:560px){
-  .me{flex-direction:column;align-items:flex-start;gap:20px}
-  .me figure{width:132px}
-}
+.ct-me img{width:100%;height:100%;object-fit:cover;display:block}
+.ct-me .eyebrow{margin-bottom:9px}
+.ct-me p{margin:0;font-size:15.5px;line-height:1.55}
+.ct-me p b{color:var(--bone);font-weight:600}
+@media(max-width:420px){.ct-me{flex-direction:column}}
 
 /* &#9472;&#9472; contact &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
 .contact{text-align:left}
+.contact h2{font-size:clamp(34px,5.4vw,62px)}
 .big-mail{
   font-family:var(--display);text-transform:uppercase;text-decoration:none;
-  font-size:clamp(28px,6.4vw,84px);line-height:.9;letter-spacing:-.025em;
+  font-size:clamp(24px,4.1vw,50px);line-height:.94;letter-spacing:-.022em;
   display:block;margin:8px 0 32px;word-break:break-word;
   background:linear-gradient(90deg,var(--bone) 0 50%,var(--hot) 50% 100%);
   background-size:200% 100%;background-position:0 0;
@@ -549,7 +549,6 @@ footer a:hover{color:var(--bone)}
     <a class="lnk" href="#work">Work</a>
     <a class="lnk" href="#shorts">Shorts</a>
     <a class="lnk" href="#kit">Kit</a>
-    <a class="lnk" href="#about">About</a>
     <a class="lnk keep" href="cv.pdf" target="_blank" rel="noopener">CV</a>
     <a class="lnk keep" href="#contact">Contact</a>
   </nav>
@@ -762,27 +761,27 @@ footer a:hover{color:var(--bone)}
   </section>
 
 
-  <!-- &#9552;&#9552;&#9552;&#9552; ABOUT &#9552;&#9552;&#9552;&#9552; -->
-  <section class="wrap" id="about">
-    <div class="me rv">
-      <figure><img src="img/portrait.jpg" alt="Dimosthenis Tzortzakakis" loading="lazy"></figure>
-      <div>
-        <p class="eyebrow">About</p>
-        <p>Business studies at AUEB and abroad, including <b>Japan</b> and <b>Iceland</b>.
-          I travel every chance I get &mdash; and I'll go anywhere for a shoot.
-          Athens is home base.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- &#9552;&#9552;&#9552;&#9552; CONTACT &#9552;&#9552;&#9552;&#9552; -->
   <section class="wrap contact" id="contact">
-    <p class="eyebrow">Book me</p>
-    <h2 style="margin-bottom:6px">What are we<br>making?</h2>
-    <a class="big-mail" href="mailto:dimostzo@gmail.com?subject=Video%20enquiry">dimostzo@gmail.com</a>
-    <div class="cta">
-      <a class="btn hot" href="mailto:dimostzo@gmail.com?subject=Video%20enquiry">Send a brief</a>
-      <a class="btn" href="https://www.instagram.com/dimos_tzo/" target="_blank" rel="noopener">Instagram</a>
+    <div class="ct">
+      <div class="ct-book">
+        <p class="eyebrow">Book me</p>
+        <h2>What are we<br>making?</h2>
+        <a class="big-mail" href="mailto:dimostzo@gmail.com?subject=Video%20enquiry">dimostzo@gmail.com</a>
+        <div class="cta">
+          <a class="btn hot" href="mailto:dimostzo@gmail.com?subject=Video%20enquiry">Send a brief</a>
+          <a class="btn" href="https://www.instagram.com/dimos_tzo/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+
+      <aside class="ct-me rv">
+        <figure><img src="img/portrait.jpg" alt="Dimosthenis Tzortzakakis" loading="lazy"></figure>
+        <div>
+          <p class="eyebrow">About</p>
+          <p>I run a shoot end to end &mdash; concept, camera, edit, colour and sound.
+            Athens based, and I love to travel, so I'm <b>available for work abroad</b>.</p>
+        </div>
+      </aside>
     </div>
   </section>
 

@@ -1,6 +1,6 @@
 # Dimos — portfolio + CV
 
-**Live: https://dimosthenistzortzakakis.github.io/dimos-portfolio/**
+**Live: https://dimosthenistzortzakakis.github.io/portfolio/**
 
 Personal creative profile: videographer & video editor for brands, creators and events.
 Separate from the Scrollwise Media business site.
@@ -21,7 +21,7 @@ It goes live about 30–60 seconds after the push.
 |---|---|
 | `index.html` | The site. Built — don't edit directly. |
 | `cv.pdf` | The CV. One A4 page, white/editorial. |
-| `src/site.html`, `src/cv.html` | **Edit these**, then rebuild. |
+| `src/site.html`, `src/cv.html`, `src/og.html` | **Edit these**, then rebuild. |
 | `video/` | The Instagram pieces, web-encoded. ~145 MB. |
 | `img/` | Instagram covers, poster frames, YouTube stills, Scrollwise shot, Boyhero logo. |
 | `fetch_media.py` | Downloads + encodes Instagram media and pulls each post's cover. |
@@ -62,10 +62,19 @@ Near the bottom of `src/site.html`:
 | `BH_TALL` / `BH_WIDE` | The Boyhero block |
 | `SHORTS` | I cut the shorts — 6 each for Orfeas, Fipster, Raw House, Vasalos |
 
+## Share card
+
+`og.jpg` is what WhatsApp / Telegram / Slack / LinkedIn show when the link is pasted.
+Edit `src/og.html`, then:
+
+```bash
+cd ~/dimos-portfolio && python3 build.py && python3 og.py
+```
+
+Scrapers cache aggressively — a changed card can take a day to refresh on some apps.
+
 ## Still open
 
-- **Your surname** — everything says just "Dimos".
-- **Phone number** — not on the CV.
 - **The shorts I picked** — six per channel, chosen to be the tamest available.
   Swap any ID in the `SHORTS` object.
 

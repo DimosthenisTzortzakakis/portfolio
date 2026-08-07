@@ -1,21 +1,23 @@
 <!--
   &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;
-  DIMOS &#8212; CV. One A4 page.
+  DIMOSTHENIS TZORTZAKAKIS &#8212; CV. One A4 page.
 
   Deliberately NOT the website: white, editorial, greyscale, no
   display face and no accent colour. The work supplies all the
   colour on the page. Renders to cv.pdf.
 
-  The images are the covers Instagram shows on each client's own
-  profile grid (img/cover-<id>.jpg, fetched by fetch_media.py) &#8212;
-  the frame the client chose, not one I picked.
+  Images are the covers Instagram shows on each client's own profile
+  grid (img/cover-<id>.jpg) plus YouTube stills (img/yt-<id>.jpg).
+
+  &#9654; PORTRAIT: drop your photo in as  img/portrait.jpg  (square-ish).
+    Until it exists the masthead just closes up around it.
 
   EDIT YOUR DETAILS: search for  &#9654; EDIT
   Rebuild:  python3 build.py && python3 pdf.py
   &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;
 -->
 <meta charset="utf-8">
-<title>Dimos &mdash; Videographer &amp; Editor &mdash; CV</title>
+<title>Dimosthenis Tzortzakakis &mdash; Videographer &amp; Editor &mdash; CV</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <style>
@@ -47,36 +49,37 @@ body{
 .page{
   width:210mm;height:297mm;margin:0 auto;position:relative;overflow:hidden;
   background:var(--paper);
-  padding:16mm 15mm 13mm;
+  padding:15mm 15mm 12mm;
   display:flex;flex-direction:column;
   font-size:9.4pt;line-height:1.5;
 }
 
-/* &#9472;&#9472; masthead &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:10mm}
+/* &#9472;&#9472; masthead: portrait, name, contact &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
+.top{display:flex;align-items:flex-start;gap:8mm}
+.portrait{width:30mm;height:30mm;flex:none;overflow:hidden;background:#F2F1F4}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.who{flex:1;min-width:0}
 .name{
-  font-family:var(--text);font-weight:600;font-size:27pt;line-height:.95;
+  font-family:var(--text);font-weight:600;font-size:23pt;line-height:1.02;
   letter-spacing:-.035em;margin:0;color:var(--ink);
 }
 .name span{display:block;font-family:var(--label);font-weight:600;font-size:9.5pt;
-  letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-top:2.6mm}
-.meta{text-align:right;font-family:var(--label);font-weight:500;font-size:9pt;
-  letter-spacing:.06em;text-transform:uppercase;color:var(--mid);line-height:1.65}
+  letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-top:2.8mm}
+.meta{text-align:right;flex:none;font-family:var(--label);font-weight:500;font-size:9pt;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--mid);line-height:1.7}
 .meta a{color:var(--mid);text-decoration:none}
 .meta b{color:var(--ink);font-weight:600}
 
 .rule{height:1px;background:var(--ink);margin:5mm 0 0}
-.rule.thin{background:var(--rule)}
 
-/* &#9472;&#9472; the one sentence &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
 .lede{
-  font-size:13pt;line-height:1.34;font-weight:400;color:var(--ink);
-  margin:6mm 0 0;max-width:52ch;letter-spacing:-.005em;
+  font-size:11pt;line-height:1.4;font-weight:400;color:var(--ink);
+  margin:5mm 0 0;max-width:60ch;letter-spacing:-.005em;
 }
 .lede b{font-weight:600}
 
-/* &#9472;&#9472; the picture band &#8212; the centrepiece &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-.band{display:grid;grid-template-columns:repeat(6,1fr);gap:1.8mm;margin-top:7mm}
+/* &#9472;&#9472; picture band &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
+.band{display:grid;grid-template-columns:repeat(6,1fr);gap:1.8mm;margin-top:6mm}
 .band figure{margin:0;aspect-ratio:9/16;overflow:hidden;background:#F2F1F4}
 .band img{width:100%;height:100%;object-fit:cover;display:block}
 .bandcap{display:flex;justify-content:space-between;margin-top:2mm;
@@ -84,7 +87,7 @@ body{
   text-transform:uppercase;color:var(--mute)}
 
 /* &#9472;&#9472; three quiet columns &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-.cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0 9mm;margin-top:8mm}
+.cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:0 9mm;margin-top:7mm}
 h2{
   font-family:var(--label);font-weight:600;font-size:8pt;letter-spacing:.2em;
   text-transform:uppercase;color:var(--mute);margin:0 0 2.5mm;
@@ -92,7 +95,6 @@ h2{
 }
 .cols ul{margin:0;padding:0;list-style:none;display:grid;gap:1.3mm}
 .cols li{font-size:9.2pt;color:var(--mid)}
-.cols li b{color:var(--ink);font-weight:600}
 .grp{font-family:var(--label);font-weight:600;font-size:7.4pt;letter-spacing:.16em;
   text-transform:uppercase;color:var(--mute);margin:3mm 0 1mm}
 .grp:first-child{margin-top:0}
@@ -103,23 +105,28 @@ h2{
 .names span:not(:last-child)::after{content:"/";color:var(--mute);font-weight:400;
   margin:0 1.5mm}
 
-/* &#9472;&#9472; selected work &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-.work{margin-top:8mm}
-.work .r{display:grid;grid-template-columns:36mm 1fr auto;gap:0 5mm;
-  align-items:baseline;padding:2.1mm 0;border-bottom:1px solid var(--rule)}
-.work .r:first-of-type{border-top:1px solid var(--rule)}
-.work .c{font-weight:600;color:var(--ink);font-size:9.4pt}
-.work .d{font-size:9pt;color:var(--mid)}
-.work .role{font-family:var(--label);font-weight:600;font-size:7.8pt;letter-spacing:.15em;
+/* &#9472;&#9472; selected work: names left, pictures right &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
+.sw{display:grid;grid-template-columns:1fr 88mm;gap:0 10mm;margin-top:7mm;
+  align-items:start}
+.sw ul{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.sw li{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;
+  padding:1.9mm 0;border-bottom:1px solid var(--rule)}
+.sw li:first-child{border-top:1px solid var(--rule)}
+.sw .c{font-weight:600;color:var(--ink);font-size:9.6pt}
+.sw .role{font-family:var(--label);font-weight:600;font-size:7.8pt;letter-spacing:.15em;
   text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8mm}
+.thumbs figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#F2F1F4}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* &#9472;&#9472; foot &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
 .foot{margin-top:auto;padding-top:6mm;display:flex;justify-content:space-between;
   align-items:flex-end;gap:8mm;border-top:1px solid var(--ink)}
-.foot .l{font-family:var(--label);font-weight:600;font-size:8pt;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--mute)}
+.foot .l{font-family:var(--label);font-weight:600;font-size:8.4pt;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink)}
+.foot .l i{font-style:normal;color:var(--mute);margin:0 1.6mm}
 .foot .r{font-family:var(--label);font-weight:600;font-size:8pt;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--ink);text-align:right}
+  text-transform:uppercase;color:var(--mute);text-align:right}
 .foot a{color:inherit;text-decoration:none}
 
 @page{size:A4;margin:0}
@@ -131,11 +138,18 @@ h2{
 
   <!-- &#9552;&#9552;&#9552;&#9552; MASTHEAD &#9552;&#9552;&#9552;&#9552; -->
   <header class="top">
-    <!-- &#9654; EDIT: surname -->
-    <h1 class="name">Dimos<span>Videographer &amp; Video Editor</span></h1>
+    <!-- &#9654; PORTRAIT: img/portrait.jpg &#8212; removes itself cleanly if absent -->
+    <div class="portrait">
+      <img src="img/portrait.jpg" alt="Dimosthenis Tzortzakakis"
+           onerror="this.closest('.portrait').style.display='none'">
+    </div>
+    <div class="who">
+      <h1 class="name">Dimosthenis<br>Tzortzakakis<span>Videographer &amp; Video Editor</span></h1>
+    </div>
     <!-- &#9654; EDIT: email / phone / city -->
     <div class="meta">
       <div><b>dimostzo@gmail.com</b></div>
+      <div><b>+30 698 034 5119</b></div>
       <div>Athens, Greece</div>
       <div><a href="https://www.instagram.com/dimos_tzo/">@dimos_tzo</a></div>
     </div>
@@ -143,22 +157,21 @@ h2{
   <div class="rule"></div>
 
   <p class="lede">
-    Four years shooting and cutting for <b>brands, creators and events</b> &mdash;
-    long-form series, corporate and campaign films, casting content and social.
-    I take a job from concept to delivery. Founder of <b>Scrollwise Media</b>.
+    Four years of shooting and cutting for <b>brands, creators and events</b>.
+    Concept to delivery. Founder of <b>Scrollwise Media</b>.
   </p>
 
   <!-- &#9552;&#9552;&#9552;&#9552; THE WORK, AS PICTURES &#9552;&#9552;&#9552;&#9552; -->
   <div class="band">
-    <figure><img src="img/cover-DU_PWlvDS8-.jpg" alt=""></figure>
     <figure><img src="img/cover-DbdsosOCgti.jpg" alt=""></figure>
     <figure><img src="img/cover-DZ7yqXiKgoa.jpg" alt=""></figure>
     <figure><img src="img/cover-DQjMbTYjUDr.jpg" alt=""></figure>
     <figure><img src="img/cover-DYppevhCr8f.jpg" alt=""></figure>
     <figure><img src="img/cover-DZ7D-jpotSi.jpg" alt=""></figure>
+    <figure><img src="img/cover-Dbs1KiusXM1.jpg" alt=""></figure>
   </div>
   <div class="bandcap">
-    <span>Mastoras &middot; Karavas &middot; Tsoukala &middot; Sugarskn &middot; Feidiou St. Party &middot; Naughty Dogs</span>
+    <span>Karavas &middot; Tsoukala &middot; Sugarskn &middot; Dontbead4ck Party &middot; Naughty Dogs &middot; Boyhero</span>
     <span>Selected 2025&ndash;26</span>
   </div>
 
@@ -181,7 +194,6 @@ h2{
         <li>Event &amp; live coverage</li>
         <li>Long-form series</li>
         <li>Reels &amp; shorts</li>
-        <li>Colour &amp; sound design</li>
         <li>Same-day edits</li>
       </ul>
     </div>
@@ -194,25 +206,39 @@ h2{
         <li>ElevenLabs</li>
         <li>Epidemic Sound</li>
         <li>Full-frame body + zooms</li>
-        <li>Gimbal, on-location rig</li>
       </ul>
     </div>
   </div>
 
-  <!-- &#9552;&#9552;&#9552;&#9552; SELECTED WORK &#9552;&#9552;&#9552;&#9552; -->
-  <div class="work">
-    <h2 style="border:0;padding:0;margin-bottom:2mm">Selected work</h2>
-    <div class="r"><span class="c">Raw House</span><span class="d">&ldquo;24 Hours With&rdquo; series &amp; Bieberchella &mdash; long form</span><span class="role">shot &amp; cut</span></div>
-    <div class="r"><span class="c">Boyhero</span><span class="d">Castings, Confessions, backstage film</span><span class="role">shot &amp; cut</span></div>
-    <div class="r"><span class="c">Orfeas Genkianidis</span><span class="d">Summer Vlogs &amp; features</span><span class="role">shot &amp; cut</span></div>
-    <div class="r"><span class="c">Christos Mastoras</span><span class="d">Eurovision Greek final &mdash; backstage</span><span class="role">edited</span></div>
-    <div class="r"><span class="c">Istioploikos</span><span class="d">All-day venue film</span><span class="role">shot &amp; cut</span></div>
-    <div class="r"><span class="c">Shorts, ongoing</span><span class="d">Orfeas Genkianidis, Fipster, Raw House, Vasalos</span><span class="role">edited</span></div>
+  <!-- &#9552;&#9552;&#9552;&#9552; SELECTED WORK &#8212; names left, pictures right &#9552;&#9552;&#9552;&#9552; -->
+  <div class="sw">
+    <div>
+      <h2>Selected work</h2>
+      <ul>
+        <li><span class="c">Raw House</span><span class="role">edit</span></li>
+        <li><span class="c">Boyhero</span><span class="role">shot + cut</span></li>
+        <li><span class="c">Orfeas Genkianidis</span><span class="role">edit</span></li>
+        <li><span class="c">Christos Mastoras</span><span class="role">edit</span></li>
+        <li><span class="c">Istioploikos</span><span class="role">shot + cut</span></li>
+        <li><span class="c">Shorts &mdash; 4 channels</span><span class="role">edit</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>&nbsp;</h2>
+      <div class="thumbs">
+        <figure><img src="img/yt-JoLdBLfmzbw.jpg" alt=""></figure>
+        <figure><img src="img/cover-DXop-1qjCE7.jpg" alt=""></figure>
+        <figure><img src="img/yt-YDhv3raMW4I.jpg" alt=""></figure>
+        <figure><img src="img/cover-DU_PWlvDS8-.jpg" alt=""></figure>
+        <figure><img src="img/cover-DTP7yNRiCbz.jpg" alt=""></figure>
+        <figure><img src="img/yt-zw1k1ibBOjI.jpg" alt=""></figure>
+      </div>
+    </div>
   </div>
 
   <!-- &#9552;&#9552;&#9552;&#9552; FOOT &#9552;&#9552;&#9552;&#9552; -->
   <div class="foot">
-    <span class="l">Greek native &middot; English fluent &middot; full reel on request</span>
+    <span class="l">Videography<i>&middot;</i>Video editing<i>&middot;</i>Sound design<i>&middot;</i>Effects<i>&middot;</i>Colouring</span>
     <span class="r"><a href="https://www.instagram.com/dimos_tzo/">instagram.com/dimos_tzo</a></span>
   </div>
 

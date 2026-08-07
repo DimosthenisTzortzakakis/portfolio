@@ -247,6 +247,10 @@ header{position:sticky;top:0;z-index:50;
   letter-spacing:.15em;font-size:12px;color:var(--cyan);display:block;margin-bottom:5px}
 .tile .name{font-family:var(--display);text-transform:uppercase;font-size:clamp(17px,1.75vw,23px);
   line-height:1.02;letter-spacing:-.015em;color:var(--bone);display:block}
+.tile .role{position:absolute;top:12px;left:12px;z-index:2;
+  font-family:var(--label);font-weight:600;text-transform:uppercase;letter-spacing:.13em;
+  font-size:11px;color:var(--bone);background:rgba(8,8,11,.82);
+  padding:4px 8px;border:1px solid rgba(237,234,242,.18);backdrop-filter:blur(4px)}
 .tile .tc{position:absolute;top:12px;right:12px;z-index:2;font-family:var(--mono);
   font-size:11px;letter-spacing:.06em;color:var(--bone);background:rgba(8,8,11,.82);
   padding:4px 8px;border:1px solid rgba(237,234,242,.18);backdrop-filter:blur(4px)}
@@ -493,7 +497,6 @@ footer a:hover{color:var(--bone)}
   <nav class="nav wrap">
     <a class="mark" href="#top"><i></i>DIMOS</a>
     <a class="lnk" href="#work">Work</a>
-    <a class="lnk" href="#boyhero">Boyhero</a>
     <a class="lnk" href="#shorts">Shorts</a>
     <a class="lnk" href="#kit">Kit</a>
     <a class="lnk keep" href="cv.pdf">CV</a>
@@ -572,13 +575,18 @@ footer a:hover{color:var(--bone)}
           <img class="bh-logo" src="img/boyhero-logo.svg" alt="Boyhero">
           <p class="eyebrow" style="margin:0">Ongoing client</p>
         </div>
-        <p class="lede" style="max-width:58ch;margin-top:22px">
-          A running series &mdash; the <em>Castings</em> episodes and <em>Confessions</em>, plus the
-          backstage film. Fast, repeatable cutting for the episodes; a slower, warmer,
-          old-film treatment for the backstage piece.
+
+        <p class="lede" style="max-width:60ch">
+          <em>Castings</em> &mdash; the full montage across all 10 episodes, plus the backstage
+          shoot. Fast, repeatable cutting built to run week after week.
         </p>
-        <div class="reels three" id="bh-tall" style="margin-top:34px"></div>
-        <div class="work two" id="bh-wide" style="margin-top:20px"></div>
+        <div class="reels three" id="bh-tall" style="margin-top:28px"></div>
+
+        <p class="lede" style="max-width:60ch;margin-top:44px">
+          <em>Confessions</em> and the backstage film get the opposite treatment &mdash; slower,
+          warmer, cut and graded on old film texture.
+        </p>
+        <div class="work two" id="bh-wide" style="margin-top:28px"></div>
       </div>
     </div>
   </section>
@@ -588,12 +596,14 @@ footer a:hover{color:var(--bone)}
     <p class="eyebrow">Ongoing</p>
     <h2>I cut the shorts</h2>
     <p class="lede" style="margin-bottom:10px;max-width:58ch">
-      Four channels running continuously. These play here too &mdash; pick any one.
+      Four channels running continuously. The cutting is what carries them &mdash;
+      the hook inside the first second, no dead frames, built to be watched twice
+      and sent to someone.
     </p>
 
-    <div class="subhead rv"><h3>Orfeas Genkianidis</h3>
-      <a class="subhead-link" href="https://www.youtube.com/@OrfeasGenki/shorts" target="_blank" rel="noopener">@OrfeasGenki &#8599;</a></div>
-    <div class="reels five rv" id="sh-orfeas"></div>
+    <div class="subhead rv"><h3>Vasalos</h3>
+      <a class="subhead-link" href="https://www.youtube.com/@Vasalos89/shorts" target="_blank" rel="noopener">@Vasalos89 &#8599;</a></div>
+    <div class="reels five rv" id="sh-vasalos"></div>
 
     <div class="subhead rv"><h3>Fipster</h3>
       <a class="subhead-link" href="https://www.youtube.com/@Fipsterr/shorts" target="_blank" rel="noopener">@Fipsterr &#8599;</a></div>
@@ -603,18 +613,18 @@ footer a:hover{color:var(--bone)}
       <a class="subhead-link" href="https://www.youtube.com/@rawhouseathens/shorts" target="_blank" rel="noopener">@rawhouseathens &#8599;</a></div>
     <div class="reels five rv" id="sh-rawhouse"></div>
 
-    <div class="subhead rv"><h3>Vasalos</h3>
-      <a class="subhead-link" href="https://www.youtube.com/@Vasalos89/shorts" target="_blank" rel="noopener">@Vasalos89 &#8599;</a></div>
-    <div class="reels five rv" id="sh-vasalos"></div>
+    <div class="subhead rv"><h3>Orfeas Genkianidis</h3>
+      <a class="subhead-link" href="https://www.youtube.com/@OrfeasGenki/shorts" target="_blank" rel="noopener">@OrfeasGenki &#8599;</a></div>
+    <div class="reels five rv" id="sh-orfeas"></div>
   </section>
 
   <!-- ════ SCROLLWISE ════ -->
   <section class="wrap sw" id="scrollwise">
     <p class="eyebrow">Also</p>
     <h2>Scrollwise<br>Media</h2>
-    <p class="lede">My studio &mdash; where the solo camera work turns into a system.
-      Strategy, volume production and a content engine for brands and creators who need
-      to post every week, not once a quarter.</p>
+    <p class="lede">My agency. Scrollwise is a social media agency that helps businesses
+      grow &mdash; not just camera work. Full social media management: strategy, scripts,
+      video production and the growth plan behind it.</p>
     <div class="sw-nums rv">
       <div><b>+20k</b><small>Followers</small></div>
       <div><b>+400k</b><small>Likes</small></div>
@@ -758,37 +768,37 @@ function local(id, ratio){
 
 /* ── landscape: the long-form YouTube work ──────────────── */
 var FILMS = [
-  Object.assign({name:"Raw House", tag:"24 Hours With — Gio Kay",   tc:"01:00:04:12", ratio:"16x9",
+  Object.assign({name:"Raw House", tag:"24 Hours With — Gio Kay",   role:"Edit", tc:"01:00:04:12", ratio:"16x9",
     url:"https://www.youtube.com/watch?v=JoLdBLfmzbw"},{}),
-  {name:"Raw House", tag:"24 Hours With — Angeliki Manousaki", tc:"01:02:17:03", ratio:"16x9",
+  {name:"Raw House", tag:"24 Hours With — Angeliki Manousaki", role:"Edit", tc:"01:02:17:03", ratio:"16x9",
     url:"https://www.youtube.com/watch?v=_qNLXQGjRPQ"},
-  {name:"Raw House", tag:"24 Hours With — Super Mario", tc:"01:04:41:19", ratio:"16x9",
+  {name:"Raw House", tag:"24 Hours With — Super Mario", role:"Edit", tc:"01:04:41:19", ratio:"16x9",
     url:"https://www.youtube.com/watch?v=HlmbWpGJjuI"},
-  {name:"Raw House", tag:"Bieberchella — special guest", tc:"01:07:22:08", ratio:"16x9",
+  {name:"Raw House", tag:"Bieberchella — special guest", role:"Edit", tc:"01:07:22:08", ratio:"16x9",
     url:"https://www.youtube.com/watch?v=HI3TBoabHnk"},
-  {name:"Orfeas Genkianidis", tag:"Summer Vlog #8 — Sifnos", tc:"01:09:55:21", ratio:"16x9",
+  {name:"Orfeas Genkianidis", tag:"Summer Vlog #8 — Sifnos", role:"Edit", tc:"01:09:55:21", ratio:"16x9",
     url:"https://www.youtube.com/watch?v=YDhv3raMW4I"},
-  {name:"Orfeas Genkianidis", tag:"Summer Vlog #5 — Leonidio", tc:"01:11:30:06", ratio:"16x9",
+  {name:"Orfeas Genkianidis", tag:"Summer Vlog #5 — Leonidio", role:"Edit", tc:"01:11:30:06", ratio:"16x9",
     url:"https://www.youtube.com/watch?v=Nj71tdL1McE"},
-  {name:"Orfeas Genkianidis", tag:"Feature — naturist hotel", tc:"01:13:12:14", ratio:"16x9",
+  {name:"Orfeas Genkianidis", tag:"Feature — naturist hotel", role:"Edit", tc:"01:13:12:14", ratio:"16x9",
     url:"https://www.youtube.com/watch?v=MsgdhPbbbdo"},
-  Object.assign({name:"Istioploikos", tag:"All day, all moods", tc:"01:15:04:02",
+  Object.assign({name:"Istioploikos", tag:"All day, all moods", role:"Shot + cut", tc:"01:15:04:02",
     link:IG("DTP7yNRiCbz")}, local("DTP7yNRiCbz","16x9"))
 ];
 
 /* ── vertical: events, brands & artists ─────────────────── */
 var VERTS = [
-  Object.assign({name:"Feidiou Street Party", tag:"Vol.2 — event film", tc:"00:01:02:18",
+  Object.assign({name:"Dontbead4ck Party", tag:"Vol.2 — event film", role:"Shot + cut", tc:"00:01:02:18",
     link:IGP("DYppevhCr8f")}, local("DYppevhCr8f")),
-  Object.assign({name:"Christos Mastoras", tag:"Eurovision — backstage", tc:"00:01:57:05",
+  Object.assign({name:"Christos Mastoras", tag:"Eurovision — backstage", role:"Edit", tc:"00:01:57:05",
     link:IG("DU_PWlvDS8-")}, local("DU_PWlvDS8-")),
-  Object.assign({name:"Yiorgos Karavas", tag:"Skinos — golden hour", tc:"00:00:37:12",
+  Object.assign({name:"Yiorgos Karavas", tag:"Skinos — golden hour", role:"Shot + cut", tc:"00:00:37:12",
     link:IGP("DbdsosOCgti")}, local("DbdsosOCgti")),
-  Object.assign({name:"Angeliki Tsoukala", tag:"Launch event", tc:"00:00:58:11",
+  Object.assign({name:"Angeliki Tsoukala", tag:"Launch event", role:"Shot + cut", tc:"00:00:58:11",
     link:IGP("DZ7yqXiKgoa")}, local("DZ7yqXiKgoa")),
-  Object.assign({name:"Sugarskn", tag:"Product launch", tc:"00:02:37:20",
+  Object.assign({name:"Sugarskn", tag:"Product launch", role:"Shot + cut", tc:"00:02:37:20",
     link:IG("DQjMbTYjUDr")}, local("DQjMbTYjUDr")),
-  Object.assign({name:"Naughty Dogs", tag:"Brand film", tc:"00:00:49:09",
+  Object.assign({name:"Naughty Dogs", tag:"Brand film", role:"Edit", tc:"00:00:49:09",
     link:IGP("DZ7D-jpotSi")}, local("DZ7D-jpotSi"))
 ];
 
@@ -882,6 +892,7 @@ function tile(w){
 
   a.insertAdjacentHTML("beforeend",
     (media ? '<span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.2 13 8l-9 5.8z"/></svg></span>' : "") +
+    (w.role ? '<span class="role">' + w.role + '</span>' : "") +
     (w.tc ? '<span class="tc">' + w.tc + '</span>' : "") +
     (w.name ? '<span class="meta"><span class="tag">' + w.tag + '</span>' +
               '<span class="name">' + w.name + '</span></span>' : "") +

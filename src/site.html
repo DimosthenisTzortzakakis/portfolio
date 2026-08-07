@@ -301,7 +301,10 @@ header{position:sticky;top:0;z-index:50;
 }
 
 /* ── kit ────────────────────────────────────────────────── */
-.kit{display:grid;gap:clamp(24px,3vw,44px);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+/* 4 columns of kit — auto-fit dropped to 3 around 900px and orphaned the last */
+.kit{display:grid;gap:clamp(24px,3vw,44px);grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.kit{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.kit{grid-template-columns:1fr}}
 .kit h3{font-size:16px;letter-spacing:.14em;font-family:var(--label);font-weight:600;
   color:var(--dust);text-transform:uppercase;margin-bottom:14px}
 .kit ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
@@ -310,9 +313,17 @@ header{position:sticky;top:0;z-index:50;
   position:relative;top:-5px}
 
 /* ── stats ──────────────────────────────────────────────── */
-.stats{display:grid;gap:1px;background:var(--line);border-block:1px solid var(--line);
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.stats div{background:var(--ink);padding:clamp(22px,3vw,32px)}
+.stats{display:grid;gap:0;background:none;border-block:1px solid var(--line);
+  grid-template-columns:repeat(3,1fr)}
+.stats div{background:var(--ink);padding:clamp(22px,3vw,32px);
+  border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+/* stacked on phones — 3 items in 2 columns left an empty half-row */
+@media(max-width:760px){
+  .stats{grid-template-columns:1fr}
+  .stats div{border-left:0;border-top:1px solid var(--line)}
+  .stats div:first-child{border-top:0}
+}
 .stats b{display:block;font-family:var(--display);font-weight:400;
   font-size:clamp(38px,5.5vw,62px);line-height:.9;letter-spacing:-.02em;
   font-variant-numeric:tabular-nums;
@@ -350,11 +361,14 @@ footer a:hover{color:var(--bone)}
 .reels.three{grid-template-columns:repeat(3,1fr)}
 .reels.five{grid-template-columns:repeat(6,1fr)}
 .work.two{grid-template-columns:repeat(2,1fr)}
-@media(max-width:1000px){.reels.five{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:620px){.reels.five{grid-template-columns:repeat(3,1fr)}}
+/* 6 shorts per channel — every breakpoint must divide 6 evenly (6 / 3 / 2),
+   otherwise the last row comes up short */
+@media(max-width:1000px){.reels.five{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){
   .reels.three,.reels.five{grid-template-columns:repeat(2,1fr)}
   .work.two{grid-template-columns:1fr}
+  /* exactly 3 tiles — two columns would orphan the last one */
+  #bh-tall{grid-template-columns:1fr}
 }
 .tile.r43{aspect-ratio:4/3}
 /* shorts carry no label — the thumbnail is the whole point */

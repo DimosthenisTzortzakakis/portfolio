@@ -107,17 +107,27 @@ h2{
   margin:0 1.5mm}
 
 /* &#9472;&#9472; selected work: names left, pictures right &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
-.sw{display:grid;grid-template-columns:1fr 88mm;gap:0 10mm;margin-top:7mm;
-  align-items:start}
-.sw ul{margin:0;padding:0;list-style:none;display:grid;gap:0}
-.sw li{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;
-  padding:1.9mm 0;border-bottom:1px solid var(--rule)}
+.sw{display:grid;grid-template-columns:1fr 72mm;gap:0 10mm;margin-top:7mm;
+  align-items:stretch}
+/* the list stretches to the pictures' height and splits it evenly, so the two
+   columns finish on exactly the same line */
+.sw > div{display:flex;flex-direction:column}
+.sw ul{margin:0;padding:0;list-style:none;display:grid;grid-auto-rows:1fr;flex:1}
+.sw li{display:flex;justify-content:space-between;align-items:center;gap:4mm;
+  border-bottom:1px solid var(--rule)}
 .sw li:first-child{border-top:1px solid var(--rule)}
 .sw .c{font-weight:600;color:var(--ink);font-size:9.6pt}
 .sw .role{font-family:var(--label);font-weight:600;font-size:7.8pt;letter-spacing:.15em;
   text-transform:uppercase;color:var(--mute);white-space:nowrap}
-.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8mm}
-.thumbs figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#F2F1F4}
+/* Two rows, each at the shape its source actually is: wide for the YouTube
+   long-form, tall for the shorts and reels. Mixing them in one grid is what
+   left the gaps. */
+.thumbs{display:grid;gap:1.8mm}
+.thumbs .wide{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8mm}
+.thumbs .tall{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8mm}
+.thumbs figure{margin:0;overflow:hidden;background:#F2F1F4}
+.thumbs .wide figure{aspect-ratio:16/9}
+.thumbs .tall figure{aspect-ratio:9/16}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* &#9472;&#9472; foot &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
@@ -164,15 +174,15 @@ h2{
 
   <!-- &#9552;&#9552;&#9552;&#9552; THE WORK, AS PICTURES &#9552;&#9552;&#9552;&#9552; -->
   <div class="band">
+    <figure><img src="img/cover-DU_PWlvDS8-.jpg" alt=""></figure>
     <figure><img src="img/cover-DbdsosOCgti.jpg" alt=""></figure>
     <figure><img src="img/cover-DZ7yqXiKgoa.jpg" alt=""></figure>
     <figure><img src="img/cover-DQjMbTYjUDr.jpg" alt=""></figure>
     <figure><img src="img/cover-DYppevhCr8f.jpg" alt=""></figure>
     <figure><img src="img/cover-DZ7D-jpotSi.jpg" alt=""></figure>
-    <figure><img src="img/cover-Dbs1KiusXM1.jpg" alt=""></figure>
   </div>
   <div class="bandcap">
-    <span>Karavas &middot; Tsoukala &middot; Sugarskn &middot; Dontbead4ck Party &middot; Naughty Dogs &middot; Boyhero</span>
+    <span>Mastoras &middot; Karavas &middot; Tsoukala &middot; Sugarskn &middot; Dontbead4ck Party &middot; Naughty Dogs</span>
     <span>Selected 2025&ndash;26</span>
   </div>
 
@@ -219,7 +229,6 @@ h2{
         <li><span class="c">Raw House</span><span class="role">edit</span></li>
         <li><span class="c">Boyhero</span><span class="role">shot + cut</span></li>
         <li><span class="c">Orfeas Genkianidis</span><span class="role">edit</span></li>
-        <li><span class="c">Christos Mastoras</span><span class="role">edit</span></li>
         <li><span class="c">Istioploikos</span><span class="role">shot + cut</span></li>
         <li><span class="c">Shorts &mdash; 4 channels</span><span class="role">edit</span></li>
       </ul>
@@ -227,12 +236,16 @@ h2{
     <div>
       <h2>&nbsp;</h2>
       <div class="thumbs">
-        <figure><img src="img/yt-JoLdBLfmzbw.jpg" alt=""></figure>
-        <figure><img src="img/cover-DXop-1qjCE7.jpg" alt=""></figure>
-        <figure><img src="img/yt-YDhv3raMW4I.jpg" alt=""></figure>
-        <figure><img src="img/cover-DU_PWlvDS8-.jpg" alt=""></figure>
-        <figure><img src="img/cover-DTP7yNRiCbz.jpg" alt=""></figure>
-        <figure><img src="img/yt-zw1k1ibBOjI.jpg" alt=""></figure>
+        <div class="wide">
+          <figure><img src="img/yt-JoLdBLfmzbw.jpg" alt=""></figure>
+          <figure><img src="img/yt-YDhv3raMW4I.jpg" alt=""></figure>
+        </div>
+        <div class="tall">
+          <figure><img src="img/cover-DXop-1qjCE7.jpg" alt=""></figure>
+          <figure><img src="img/cover-DX86ZFNMNrD.jpg" alt=""></figure>
+          <figure><img src="img/short-zw1k1ibBOjI.jpg" alt=""></figure>
+          <figure><img src="img/short-hcfBjZ9Ov2E.jpg" alt=""></figure>
+        </div>
       </div>
     </div>
   </div>

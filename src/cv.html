@@ -9,8 +9,8 @@
   Images are the covers Instagram shows on each client's own profile
   grid (img/cover-<id>.jpg) plus YouTube stills (img/yt-<id>.jpg).
 
-  ▶ PORTRAIT: drop your photo in as  img/portrait.jpg  (square-ish).
-    Until it exists the masthead just closes up around it.
+  ▶ PORTRAIT: img/portrait.jpg — a 4:5 crop of ~/Desktop/profile photo.jpeg.
+    If the file is missing the masthead just closes up around it.
 
   EDIT YOUR DETAILS: search for  ▶ EDIT
   Rebuild:  python3 build.py && python3 pdf.py
@@ -52,8 +52,9 @@ body{
 
 /* ── masthead: portrait, name, contact ──────────────────── */
 .top{display:flex;align-items:flex-start;gap:8mm}
-.portrait{width:30mm;height:30mm;flex:none;overflow:hidden;background:#F2F1F4}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+/* 4:5 — the photo is a standing frame, a square crop throws most of it away */
+.portrait{width:31mm;height:38.75mm;flex:none;overflow:hidden;background:#F2F1F4}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
 .who{flex:1;min-width:0}
 .name{
   font-family:var(--text);font-weight:600;font-size:23pt;line-height:1.02;

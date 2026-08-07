@@ -1,73 +1,71 @@
 # Dimos — portfolio + CV
 
-Personal creative profile: videographer & video editor, working across **companies, creators
-and artists**. Separate from the Scrollwise Media business site.
+**Live: https://dimosthenistzortzakakis.github.io/dimos-portfolio/**
 
-Design: near-black, hot magenta `#FF2E88` + cyan `#00F0FF`, Anton display / Barlow body,
-everything on a **128 BPM clock** so the page pulses on the beat. Dark-only by choice.
-The CV ships dark (for sending) and light (for printing).
+Personal creative profile: videographer & video editor for brands, creators and events.
+Separate from the Scrollwise Media business site.
+
+## Publishing changes
+
+The site is a public GitHub repo served by GitHub Pages. To push an update:
+
+```bash
+cd ~/dimos-portfolio && python3 build.py && python3 pdf.py && git add -A && git commit -m "update" && git push
+```
+
+It goes live about 30–60 seconds after the push.
 
 ## What's here
 
 | File | What it is |
 |---|---|
-| `index.html` | The portfolio site. Self-contained apart from `video/` and `img/`. |
-| `cv.pdf` | **The CV you send.** One A4 page, dark. |
-| `cv-print.pdf` | Same CV, light — for printing. |
-| `artifact.html` | The site as one file, for sharing as a link. |
-| `src/site.html`, `src/cv.html` | **Edit these**, not the built files. |
-| `video/` | The Instagram pieces, web-encoded. ~235 MB. |
-| `img/` | Poster frames + YouTube stills + Scrollwise screenshots. |
-| `fetch_media.py` | Re-downloads and re-encodes the Instagram media. |
+| `index.html` | The site. Built — don't edit directly. |
+| `cv.pdf` | The CV. One A4 page, white/editorial. |
+| `src/site.html`, `src/cv.html` | **Edit these**, then rebuild. |
+| `video/` | The Instagram pieces, web-encoded. ~145 MB. |
+| `img/` | Instagram covers, poster frames, YouTube stills, Scrollwise shot, Boyhero logo. |
+| `fetch_media.py` | Downloads + encodes Instagram media and pulls each post's cover. |
+| `shrink.py` | Re-encodes `video/` smaller if the payload grows. |
 
-Rebuild after editing:
-
-```bash
-cd ~/dimos-portfolio && python3 build.py && python3 pdf.py
-```
+Everything you'd want to change is marked `▶ EDIT` in `src/`.
 
 ## How the videos work
 
 **YouTube** — paste the watch or shorts link into `url`. It plays in the lightbox and pulls
-its own thumbnail. Nothing else needed.
+its own thumbnail.
 
-**Instagram** — Instagram's embed will not play inline and gives no thumbnail, so those
-pieces are served from this site instead:
+**Instagram** — its embed neither plays inline nor exposes a thumbnail, so those pieces are
+served from this site:
 
-- `video/<id>.mp4` — the film, re-encoded for web (H.264, long edge 1280, faststart)
-- `img/<id>.jpg` — a poster frame lifted from that video at the 18% mark
+- `video/<id>.mp4` — the film, re-encoded for web (H.264, 960px long edge, faststart)
+- `img/cover-<id>.jpg` — **the cover Instagram shows on the client's profile grid**
+- `img/<id>.jpg` — a frame lifted from the video, used only if the cover is missing
 
-Both are produced by `fetch_media.py`, which uses your logged-in Chrome session to reach
-your own posts. To add more Instagram work: add the shortcode to the `IDS` list in
-`fetch_media.py`, run it, then add an entry to the arrays in `src/site.html`.
+To add more Instagram work: add the shortcode to `IDS` in `fetch_media.py`, run it, then add
+an entry to the arrays in `src/site.html`.
 
 ```bash
 cd ~/dimos-portfolio && python3 fetch_media.py
 ```
 
-**A poster you don't like?** Delete that `img/<id>.jpg` and re-run `fetch_media.py` — or just
-drop your own still in at the same filename. Your file always wins.
-
-Videos use `preload="none"` and only load when clicked, so page load stays fast.
+Videos use `preload="none"` so nothing downloads until someone presses play.
 
 ## The work arrays
 
 Near the bottom of `src/site.html`:
 
-| Array | Section | Holds |
-|---|---|---|
-| `FILMS` | Films & long form (16:9) | 7 YouTube pieces + Istioploikos |
-| `VERTS` | Events, brands & artists (9:16) | 6 Instagram pieces |
-| `BH_TALL` / `BH_WIDE` | The Boyhero block | 3 Castings + Confessions + Backstage |
-| `SHORTS` | I cut the shorts | 5 shorts each for Orfeas, Fipster, Raw House |
+| Array | Section |
+|---|---|
+| `VERTS` | Events, brands & influencers (9:16) — 6 Instagram pieces |
+| `FILMS` | Films & long form (16:9) — 7 YouTube + Istioploikos |
+| `BH_TALL` / `BH_WIDE` | The Boyhero block |
+| `SHORTS` | I cut the shorts — 6 each for Orfeas, Fipster, Raw House, Vasalos |
 
-## Still to do
+## Still open
 
-- **`img/boyhero-logo.png`** — drop it in and it replaces the "BH" lockup automatically.
-  Instagram blocks the profile image, so I could not fetch it.
 - **Your surname** — everything says just "Dimos".
 - **Phone number** — not on the CV.
-- **Check the shorts I picked.** Five per channel, chosen to be the tamest of what's there.
+- **The shorts I picked** — six per channel, chosen to be the tamest available.
   Swap any ID in the `SHORTS` object.
 
 ## Running it locally
@@ -76,11 +74,7 @@ Near the bottom of `src/site.html`:
 cd ~/dimos-portfolio && python3 -m http.server 4321
 ```
 
-## Putting it online
+## Moving to your own domain
 
-Plain static folder — no framework, no build. Drag it onto
-[app.netlify.com/drop](https://app.netlify.com/drop). The `video/` folder makes it ~240 MB,
-which is fine for Netlify, Vercel and Cloudflare Pages.
-
-The shared `artifact.html` link blocks outside requests, so YouTube tiles and embeds fall
-back to placeholders there. **View it locally or on your own hosting to see it properly.**
+Buy a domain, add a `CNAME` file containing just the domain to this folder, push, then point
+the domain's DNS at GitHub Pages. Or connect this repo to Vercel for the same result.

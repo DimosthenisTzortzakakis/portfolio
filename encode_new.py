@@ -43,16 +43,23 @@ PIECES = {
     "primer-9":     (f"{PR}/day 2/ready/final_15.mp4", 2, 4),
 }
 
-# hero montage: (source id or path, start, dur, is_vertical)
+# hero montage: (source id or path, start, dur, mode)
+# mode: "lb" = letterboxed 16:9 (punch in), False = landscape, float = vertical,
+# 16:9 band taken at that height (0 top .. 1 bottom)
 HERO = [
-    (f"{PR}/day1/ready/C2783.mp4", 2.0, 1.8, "lb"),
-    ("rack-1", 0.8, 1.3, False),
-    ("esquire", 10, 1.5, True),
-    ("o2-ai2", 1.0, 1.3, False),
-    (f"{PR}/day1/ready/C2783_2.mp4", 2.0, 1.5, "lb"),
-    (f"{PR}/day1/ready/C2783_4.mp4", 3.0, 1.6, "lb"),
-    ("artisan-vogue", 12, 1.5, True),
-    ("o2-expo", 18, 1.4, True),
+    (f"{PR}/day1/ready/C2783_2.mp4", 4.3, 1.7, "lb"),   # the A stage, far
+    ("rack-5", 0.26, 1.0, False),                      # Fipster, black frames
+    ("esquire", 20.6, 0.9, 0.45),
+    ("boyhero-cy", 12.2, 0.9, 0.5),
+    ("o2-expo", 6.2, 0.9, 0.45),
+    ("eliton-1", 12.2, 0.9, 0.55),
+    ("rack-2", 8.0, 1.0, False),
+    ("artisan-vogue", 16.2, 0.9, 0.5),
+    ("eliton-3", 25.0, 0.8, 0.5),
+    ("rack-5", 3.2, 1.0, False),
+    ("boyhero-cy", 3.0, 0.9, 0.5),
+    ("o2-expo", 14.2, 0.9, 0.45),
+    ("rack-2", 10.0, 1.1, False),
 ]
 
 
@@ -88,7 +95,12 @@ def hero():
     parts = []
     for i, (s, st, du, vert) in enumerate(HERO):
         src = PIECES[s][0] if s in PIECES else s
-        crop = "crop=iw:iw*9/16" if vert is True else ("crop=iw*0.74:ih*0.74" if vert == "lb" else "crop=ih*16/9:ih")
+        if vert == "lb":
+            crop = "crop=iw*0.74:ih*0.74"
+        elif vert is False:
+            crop = "crop=min(iw\\,ih*16/9):min(ih\\,iw*9/16)"
+        else:
+            crop = f"crop=iw:iw*9/16:0:(ih-iw*9/16)*{vert}"
         out = ROOT / f"prev/_h{i}.mp4"
         run(["-ss", str(st), "-t", str(du), "-i", src, "-an", "-vf",
              f"{crop},scale=1280:720,fps=24,setsar=1,format=yuv420p",

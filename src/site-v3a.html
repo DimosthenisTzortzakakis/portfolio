@@ -1,0 +1,418 @@
+<!doctype html>
+<!--
+  DIMOSTHENIS TZORTZAKAKIS — videographer & editor. Personal portfolio, v3 "minimal + noise".
+  Edit here, then:  python3 build.py   (writes index.html)
+  New pieces:       python3 encode_new.py <ids>  (video/ prev/ img/w-*)
+  Work lists:       search for  ▶ EDIT  in this file.
+  Earlier looks:    src/site-v1.html (neon), src/site-v2-film.html (film frames, rejected)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dimosthenis Tzortzakakis — Videographer &amp; Editor</title>
+<meta name="description" content="Videographer and video editor in Athens. Brand films, corporate, campaign content, events and long-form series — for companies, creators and events.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="canonical" href="https://dimosthenistzortzakakis.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dimosthenis Tzortzakakis">
+<meta property="og:url" content="https://dimosthenistzortzakakis.github.io/portfolio/">
+<meta property="og:title" content="Dimosthenis Tzortzakakis — Videographer &amp; Editor">
+<meta property="og:description" content="Brand films, corporate, campaign content, events and long-form series. Trusted by 50+ brands, creators and events. Athens, Greece.">
+<meta property="og:image" content="https://dimosthenistzortzakakis.github.io/portfolio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dimosthenistzortzakakis.github.io/portfolio/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<script>document.documentElement.className="js"</script>
+<style>
+html,body{background:#0b0b0b;margin:0}
+:root{
+  --fg:#e9e7e3; --mute:#85837e; --line:rgba(233,231,227,.12);
+  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+  --gut:clamp(18px,3.2vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{color:var(--fg);font:400 15px/1.55 var(--font);letter-spacing:-.005em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--fg);color:#0b0b0b}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+.wrap{padding-inline:var(--gut);max-width:1680px;margin:0 auto}
+.mute{color:var(--mute)}
+
+/* noise — animated static over the whole page */
+#noise{position:fixed;inset:-100px;pointer-events:none;z-index:90;opacity:.055;background-size:220px 220px}
+
+/* text link with sliding underline */
+.ln{position:relative;display:inline-block}
+.ln::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(1);transform-origin:right;transition:transform .6s var(--out)}
+.ln:hover::after{transform:scaleX(0)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:20px var(--gut);mix-blend-mode:difference;color:#e9e7e3;font-size:14px}
+header nav{display:flex;gap:clamp(16px,2.4vw,32px)}
+@media(max-width:600px){header .hide-s{display:none}}
+
+/* hero — just the film */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.hero video,.hero .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .still{background:url(img/hero.jpg) center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.35),transparent 25%,transparent 55%,rgba(11,11,11,.8))}
+.hero-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 var(--gut) clamp(20px,3vw,40px)}
+.name{font-family:"Bricolage Grotesque",var(--font);font-weight:250;font-size:clamp(48px,10.6vw,206px);line-height:.88;letter-spacing:-.045em;font-variation-settings:"wdth" 75,"opsz" 96;margin:0;opacity:0;transform:translateY(14px);transition:opacity 1.4s var(--out),transform 1.4s var(--out)}
+.name.in{opacity:1;transform:none}
+.name .row{display:block;white-space:nowrap}
+.hero-sub{display:flex;justify-content:space-between;gap:20px;margin-top:clamp(16px,2vw,28px);font-size:14px;color:rgba(233,231,227,.75)}
+@media(max-width:600px){.name{font-size:18vw}.hero-sub{flex-direction:column;gap:6px}}
+.ch{display:inline-block;will-change:transform}
+
+/* ticker */
+.ticker{overflow:hidden;padding:22px 0;border-bottom:1px solid var(--line)}
+.ticker .track{display:flex;width:max-content;will-change:transform}
+.ticker span{font-size:clamp(20px,2.2vw,32px);letter-spacing:-.03em;padding-right:1.4em;white-space:nowrap;color:var(--mute)}
+
+/* about */
+.about{padding-block:clamp(90px,13vw,190px) clamp(40px,6vw,90px)}
+.about p{font-size:clamp(26px,3.5vw,56px);line-height:1.08;letter-spacing:-.04em;margin:0;max-width:24ch}
+.about .w{opacity:.16;transition:opacity .3s}
+.about .w.on{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:clamp(60px,8vw,110px)}
+.stats b{display:block;font-weight:300;font-size:clamp(52px,7vw,112px);line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.stats small{display:block;margin-top:12px;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.stats{grid-template-columns:1fr;gap:34px}}
+
+/* sections + scroll-scrubbed titles */
+section{padding-top:clamp(90px,11vw,170px)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(28px,3.5vw,52px)}
+.sh h2{font-family:"Bricolage Grotesque",var(--font);font-weight:250;font-variation-settings:"wdth" 75,"opsz" 96;font-size:clamp(48px,8vw,140px);line-height:.88;letter-spacing:-.04em;margin:0}
+.sh span{font-size:14px;color:var(--mute);padding-bottom:.6em}
+.scrub{overflow:hidden;padding-bottom:.06em}
+.scrub .ch{transform:translateY(105%)}
+.sub{display:flex;justify-content:space-between;align-items:baseline;margin:clamp(56px,7vw,96px) 0 18px;font-size:15px}
+.sub h3{font-size:clamp(22px,2vw,30px);font-weight:400;letter-spacing:-.03em;margin:0}
+.sub a,.sub span{color:var(--mute);font-size:14px}
+
+/* grids of plain video */
+.grid{display:grid;gap:clamp(12px,1.4vw,22px) clamp(10px,1.2vw,18px)}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g6{grid-template-columns:repeat(6,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:960px){.g6{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g3,.g2{grid-template-columns:1fr}.g6{grid-template-columns:repeat(2,1fr)}}
+.item{display:block;cursor:pointer}
+.item .m{position:relative;overflow:hidden;background:#151515 center/cover;aspect-ratio:16/9}
+.item.v .m{aspect-ratio:9/16}.item.q .m{aspect-ratio:4/3}
+.item .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.item.on .m video{opacity:1}
+.item .m::after{content:"";position:absolute;inset:0;background:#0b0b0b;opacity:0;transition:opacity .5s}
+.item:hover .m::after{opacity:.12}
+.cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;line-height:1.35}
+.cap b{font-weight:400}
+.cap i{font-style:normal;color:var(--mute);text-align:right}
+@media(max-width:640px){.cap{flex-direction:column;gap:2px}.cap i{text-align:left}}
+
+/* about (bottom) */
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,90px);align-items:end}
+.me img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.me p{font-size:clamp(24px,2.8vw,44px);line-height:1.12;letter-spacing:-.035em;margin:0;max-width:22ch}
+.me small{display:block;margin-top:24px;color:var(--mute);font-size:14px}
+@media(max-width:760px){.me{grid-template-columns:1fr}}
+
+/* scrollwise */
+.sw{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,5vw,90px);align-items:start}
+.sw p{max-width:44ch;color:rgba(233,231,227,.78);margin:0 0 28px}
+.nums{display:flex;gap:clamp(24px,4vw,56px);margin:0 0 30px}
+.nums b{display:block;font-weight:300;font-size:clamp(36px,4vw,60px);letter-spacing:-.05em;line-height:1}
+.nums small{color:var(--mute);font-size:13px}
+.sw img{width:100%;filter:grayscale(.3)}
+@media(max-width:860px){.sw{grid-template-columns:1fr}}
+
+/* services + kit */
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,48px)}
+.cols h3{font-size:19px;font-weight:400;letter-spacing:-.02em;margin:0 0 12px}
+.cols p{color:rgba(233,231,227,.7);margin:0 0 12px;font-size:14.5px}
+.cols ul{list-style:none;padding:0;margin:0;color:var(--mute);font-size:14px}
+.cols li{padding:3px 0}
+.cols .n{color:var(--mute);font-size:13px;display:block;margin-bottom:22px}
+@media(max-width:960px){.cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:1fr;gap:clamp(30px,5vw,90px);align-items:end;padding-bottom:clamp(60px,8vw,120px)}
+.mail{display:inline-block;font-size:clamp(30px,4.6vw,76px);letter-spacing:-.05em;line-height:1;margin-top:8px}
+.links{display:flex;gap:28px;margin-top:30px;font-size:15px}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+.mega{font-size:clamp(60px,16.4vw,320px);line-height:.8;letter-spacing:-.075em;white-space:nowrap;overflow:hidden;margin:0;padding:0 var(--gut) .04em;color:var(--fg)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:22px var(--gut) 26px;font-size:13px;color:var(--mute)}
+footer div{display:flex;gap:22px}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,8,.96);display:none;align-items:center;justify-content:center;padding:clamp(14px,4vw,60px)}
+#lb.open{display:flex}
+#lb .fr{background:#000}
+#lb .fr video,#lb .fr iframe{display:block;border:0;width:100%;height:100%}
+#lb .fr.w{width:min(92vw,calc((100svh - 120px)*16/9));aspect-ratio:16/9}
+#lb .fr.v{height:min(calc(100svh - 120px),calc(92vw*16/9));aspect-ratio:9/16}
+#lb .fr.q{width:min(92vw,calc((100svh - 120px)*4/3));aspect-ratio:4/3}
+#lb .bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:20px var(--gut);font-size:14px}
+#lb button{background:none;border:0;color:var(--fg);font:inherit;cursor:pointer;padding:0}
+
+.js .fade{opacity:0;transform:translateY(16px);transition:opacity 1.1s var(--out),transform 1.1s var(--out)}
+.js .fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.scrub .ch{transform:none!important}.js .fade{opacity:1;transform:none}.about .w{opacity:1}}
+</style>
+</head>
+<body>
+<div id="noise" aria-hidden="true"></div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="bar"><span id="lb-t"></span><span><a id="lb-o" class="ln" target="_blank" rel="noopener">Original ↗</a>&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" class="ln" id="lb-x">Close</button></span></div>
+  <div class="fr" id="lb-fr"></div>
+</div>
+
+<header>
+  <a href="#top">Dimosthenis Tzortzakakis</a>
+  <nav><a class="hide-s" href="#work">Work</a><a class="hide-s" href="#shorts">Shorts</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="still"></div>
+    <video id="hv" muted loop playsinline autoplay preload="auto" poster="img/hero.jpg"><source src="video/hero.mp4" type="video/mp4"></video>
+    <div class="hero-in">
+      <h1 class="name" id="name" aria-label="Dimosthenis Tzortzakakis"><span class="row">Dimosthenis</span><span class="row">Tzortzakakis</span></h1>
+      <div class="hero-sub fade"><span>Videographer &amp; editor — brands, creators, events</span><span>Athens, Greece · available worldwide</span></div>
+    </div>
+  </div>
+
+
+
+  <section class="wrap" id="work">
+    <div class="sh"><h2>Latest</h2><span>2026</span></div>
+    <div class="grid g3" id="new-v"></div>
+    <div class="grid g2" id="new-w" style="margin-top:clamp(12px,1.4vw,22px)"></div>
+    <div class="sub"><h3>Rack</h3></div>
+    <div class="grid g3" id="new-rack"></div>
+    <div class="sub"><h3>Primer Music Festival</h3></div>
+    <div class="grid g3" id="new-primer"></div>
+    <div class="sub"><h3>Eliton</h3></div>
+    <div class="grid g4" id="new-eliton"></div>
+
+    <div class="sh" style="margin-top:clamp(110px,13vw,200px)"><h2>Selected</h2><span>2024–2026</span></div>
+    <div class="grid g3" id="verts"></div>
+    <div class="sub"><h3>Films &amp; long form</h3><span>YouTube</span></div>
+    <div class="grid g2" id="films"></div>
+    <div class="sub"><h3>Boyhero</h3><span>Ongoing client</span></div>
+    <p class="mute" style="max-width:58ch;margin:0 0 22px">Confessions and the backstage film get the slower treatment — warmer, graded on old film texture. Castings: the full montage across all 10 episodes, plus the backstage shoot.</p>
+    <div class="grid g2" id="bh-wide"></div>
+    <div class="grid g3" id="bh-tall" style="margin-top:clamp(12px,1.4vw,22px)"></div>
+  </section>
+
+  <section class="wrap" id="shorts">
+    <div class="sh"><h2>Shorts</h2><span>4 channels, running</span></div>
+    <p class="mute" style="max-width:52ch;margin:0">The hook inside the first second, no dead frames, built to be watched twice and sent to someone.</p>
+    <div class="sub"><h3>Vasalos</h3><a class="ln" href="https://www.youtube.com/@Vasalos89/shorts" target="_blank" rel="noopener">@Vasalos89</a></div><div class="grid g6" id="sh-vasalos"></div>
+    <div class="sub"><h3>Fipster</h3><a class="ln" href="https://www.youtube.com/@Fipsterr/shorts" target="_blank" rel="noopener">@Fipsterr</a></div><div class="grid g6" id="sh-fipster"></div>
+    <div class="sub"><h3>Raw House</h3><a class="ln" href="https://www.youtube.com/@rawhouseathens/shorts" target="_blank" rel="noopener">@rawhouseathens</a></div><div class="grid g6" id="sh-rawhouse"></div>
+    <div class="sub"><h3>Orfeas Genkianidis</h3><a class="ln" href="https://www.youtube.com/@OrfeasGenki/shorts" target="_blank" rel="noopener">@OrfeasGenki</a></div><div class="grid g6" id="sh-orfeas"></div>
+  </section>
+
+  <section class="wrap" id="about">
+    <div class="me">
+      <img src="img/me.jpg" alt="Dimosthenis Tzortzakakis" loading="lazy">
+      <div><p>I make video for companies, creators and events — brand films, campaign content, long-form series and social.</p>
+        <small>Athens, Greece · available worldwide</small></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="scrollwise">
+    <div class="sw">
+      <div>
+        <div class="sh"><h2>Scrollwise</h2></div>
+        <p>My agency. Scrollwise is a social media agency that helps businesses grow — not just camera work. Full social media management: strategy, scripts, video production and the growth plan behind it.</p>
+        <div class="nums"><div><b>+20k</b><small>Followers</small></div><div><b>+400k</b><small>Likes</small></div><div><b>+30m</b><small>Views</small></div></div>
+        <a class="ln" href="https://www.scrollwise.gr/" target="_blank" rel="noopener">scrollwise.gr ↗</a>
+      </div>
+      <a href="https://www.scrollwise.gr/" target="_blank" rel="noopener"><img src="img/scrollwise-1.jpg" alt="scrollwise.gr" loading="lazy"></a>
+    </div>
+  </section>
+
+
+
+  <section class="wrap" id="contact">
+    <div class="sh"><h2>What are we making?</h2></div>
+    <div class="ct">
+      <div>
+        <a class="mail ln" href="mailto:dimostzo@gmail.com?subject=Video%20enquiry">dimostzo@gmail.com</a>
+        <div class="links"><a class="ln" href="https://www.instagram.com/dimos_tzo/" target="_blank" rel="noopener">Instagram ↗</a><a class="ln" href="tel:+306980345119">+30 698 034 5119</a></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span>© <span id="yr">2026</span> Dimosthenis Tzortzakakis</span>
+    <div><a class="ln" href="https://www.instagram.com/dimos_tzo/" target="_blank" rel="noopener">@dimos_tzo</a><a class="ln" href="https://www.instagram.com/scrollwisemedia/" target="_blank" rel="noopener">@scrollwisemedia</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* ══════════════════════════════════════════════════════════
+   ▶ EDIT — LATEST (self-hosted: video/<id>.mp4, prev/<id>.mp4 loop, img/w-<id>.jpg)
+   ══════════════════════════════════════════════════════════ */
+function nw(id, shape, name, meta){ return {name:name, meta:meta, url:"video/"+id+".mp4", poster:"img/w-"+id+".jpg", prev:"prev/"+id+".mp4", shape:shape}; }
+var NEW_V = [
+  nw("esquire","v","Mitsikeli × Esquire","Event film · Cut + colour"),
+  nw("artisan-vogue","v","Artisan × Vogue","Change Makers · Edit"),
+  nw("o2-expo","v","O2PRO — Marathon Expo","Event · Shot + cut"),
+  nw("boyhero-cy","v","Boyhero — Cyprus launch","Highlight · Shot + cut"),
+  nw("primer-axwell","v","Primer Music Festival","Axwell · Shot + cut"),
+  nw("o2-ai1","v","O2PRO — Breathe","AI brand film · Concept + edit")
+];
+var NEW_W = [
+  nw("rack-intro","w","Rack — Podcast","Cold open + 36′ cut · Edit + motion"),
+  nw("o2-ai2","w","O2PRO — AI film II","AI brand film · Concept + edit")
+];
+var NEW_PRIMER = ["primer-1","primer-4","primer-2","primer-5","primer-6","primer-7","primer-3","primer-8","primer-9"].map(function(id){ return nw(id,"q","",""); });
+var NEW_ELITON = ["eliton-1","eliton-2","eliton-3","eliton-4"].map(function(id){ return nw(id,"v","",""); });
+var NEW_RACK = ["rack-3","rack-1","rack-6","rack-2","rack-4","rack-5"].map(function(id){ return nw(id,"w","",""); });
+
+/* ── selected (older) ───────────────────────────────────── */
+var IG = function(id){ return "https://www.instagram.com/reel/"+id+"/"; };
+var IGP = function(id){ return "https://www.instagram.com/p/"+id+"/"; };
+function local(o, id, shape){ o.url="video/"+id+".mp4"; o.poster="img/cover-"+id+".jpg"; o.shape=shape||"v"; return o; }
+var YTW = function(id){ return "https://www.youtube.com/watch?v="+id; };
+var VERTS = [
+  local({name:"Dontbead4ck Party", meta:"Event film · Shot + cut", link:IGP("DYppevhCr8f")}, "DYppevhCr8f"),
+  local({name:"Christos Mastoras", meta:"Eurovision backstage · Edit", link:IG("DU_PWlvDS8-")}, "DU_PWlvDS8-"),
+  local({name:"Yiorgos Karavas", meta:"Skinos · Shot + cut", link:IGP("DbdsosOCgti")}, "DbdsosOCgti"),
+  local({name:"Angeliki Tsoukala", meta:"Launch event · Shot + cut", link:IGP("DZ7yqXiKgoa")}, "DZ7yqXiKgoa"),
+  local({name:"Sugarskn", meta:"Product launch · Shot + cut", link:IG("DQjMbTYjUDr")}, "DQjMbTYjUDr"),
+  local({name:"Naughty Dogs", meta:"Brand film · Edit", link:IGP("DZ7D-jpotSi")}, "DZ7D-jpotSi")
+];
+var FILMS = [
+  {name:"Raw House", meta:"24 Hours With — Gio Kay", url:YTW("JoLdBLfmzbw"), shape:"w"},
+  {name:"Raw House", meta:"24 Hours With — Angeliki Manousaki", url:YTW("_qNLXQGjRPQ"), shape:"w"},
+  {name:"Raw House", meta:"24 Hours With — Super Mario", url:YTW("HlmbWpGJjuI"), shape:"w"},
+  {name:"Raw House", meta:"Bieberchella", url:YTW("HI3TBoabHnk"), shape:"w"},
+  {name:"Orfeas Genkianidis", meta:"Summer Vlog — Sifnos", url:YTW("YDhv3raMW4I"), shape:"w"},
+  {name:"Orfeas Genkianidis", meta:"Summer Vlog — Leonidio", url:YTW("Nj71tdL1McE"), shape:"w"},
+  {name:"Orfeas Genkianidis", meta:"Vlog", url:YTW("MsgdhPbbbdo"), shape:"w"},
+  local({name:"Istioploikos", meta:"All day, all moods", link:IG("DTP7yNRiCbz")}, "DTP7yNRiCbz", "w")
+];
+var BH_WIDE = [
+  local({name:"Boyhero — Confessions", meta:"Episode 1", link:IG("Dbs1KiusXM1")}, "Dbs1KiusXM1", "q"),
+  local({name:"Boyhero — Backstage", meta:"Shot + cut", link:IG("DZU97fMCado")}, "DZU97fMCado", "q")
+];
+var BH_TALL = [
+  local({name:"Boyhero — Castings", meta:"", link:IG("DXop-1qjCE7")}, "DXop-1qjCE7"),
+  local({name:"Boyhero — Castings", meta:"Episode 4", link:IG("DX86ZFNMNrD")}, "DX86ZFNMNrD"),
+  local({name:"Boyhero — Castings", meta:"", link:IG("DYR7cizs-YC")}, "DYR7cizs-YC")
+];
+function yt(id){ return {url:"https://www.youtube.com/shorts/"+id, shape:"v"}; }
+var SHORTS = {
+  "sh-orfeas":  ["qXq16bKHoLk","8o31ZBMwF_k","kgb375PXlXo","_Z8StaFAbHA","gEEAQs16ruY","wawiVvj4QGM"].map(yt),
+  "sh-fipster": ["hcfBjZ9Ov2E","lOlKSMVHHnE","bjfWg3xHTk4","Uaup-bZk7hI","X-RW_Nw0IiY","RyQ0WjLO-YM"].map(yt),
+  "sh-rawhouse":["ELHv6_G6JTo","pOHjQ0zjU_I","N8OziqOF2MU","EwDPmbPv1_Y","zWDryTbVb2U","cD9aAZxcZxs"].map(yt),
+  "sh-vasalos": ["zw1k1ibBOjI","LAqZSuAev5s","eo1MgCtkFBE","ixMwT_ddEYM","xtNWLB70p0g","o5DfVU-UFA4"].map(yt)
+};
+
+/* ── helpers ────────────────────────────────────────────── */
+function ytId(u){ var m=(u||"").match(/(?:v=|shorts\/|youtu\.be\/)([\w-]{11})/); return m&&m[1]; }
+function el(tag, cls){ var e=document.createElement(tag); if(cls) e.className=cls; return e; }
+
+/* lightbox */
+var lb=document.getElementById("lb"), lbF=document.getElementById("lb-fr"), lbT=document.getElementById("lb-t"), lbO=document.getElementById("lb-o"), lbX=document.getElementById("lb-x"), lastFocus;
+function open(w){
+  lastFocus=document.activeElement;
+  var id=ytId(w.url);
+  lbF.className="fr "+(w.shape||"w"); lbF.innerHTML="";
+  if(id){
+    var f=el("iframe"); f.allow="autoplay; encrypted-media; fullscreen; picture-in-picture"; f.allowFullscreen=true;
+    f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&modestbranding=1"; lbF.appendChild(f);
+  }else{
+    var v=el("video"); v.controls=true; v.playsInline=true; v.autoplay=true; v.src=w.url; if(w.poster) v.poster=w.poster;
+    lbF.appendChild(v); var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  lbT.textContent=w.name||w.title||"";
+  var o=w.link||(id?w.url:""); lbO.style.display=o?"":"none"; if(o) lbO.href=o;
+  lb.classList.add("open"); document.body.style.overflow="hidden"; lbX.focus();
+}
+function close(){ lb.classList.remove("open"); lbF.innerHTML=""; document.body.style.overflow=""; if(lastFocus) lastFocus.focus(); }
+lbX.onclick=close;
+lb.addEventListener("click",function(e){ if(e.target===lb) close(); });
+addEventListener("keydown",function(e){ if(e.key==="Escape"&&lb.classList.contains("open")) close(); });
+
+/* items: plain video, caption underneath */
+var auto=[];
+function item(w){
+  var a=el("a","item fade "+(w.shape==="v"?"v":w.shape==="q"?"q":""));
+  a.href=w.link||w.url; a.setAttribute("aria-label","Play "+(w.name||"video"));
+  var id=ytId(w.url), m=el("div","m");
+  if(id){
+    m.style.backgroundImage="url('https://i.ytimg.com/vi/"+id+"/"+(w.shape==="v"?"oar2":"hqdefault")+".jpg')";
+    if(w.shape==="v"){ var im=new Image(); im.onerror=function(){ m.style.backgroundImage="url('https://i.ytimg.com/vi/"+id+"/hqdefault.jpg')"; }; im.src="https://i.ytimg.com/vi/"+id+"/oar2.jpg"; }
+  }else m.style.backgroundImage="url('"+w.poster+"')";
+  a.appendChild(m);
+  if(w.prev){ /* new pieces: muted loop plays while on screen */
+    var v=el("video"); v.muted=true; v.loop=true; v.playsInline=true; v.preload="none"; v.setAttribute("data-src",w.prev);
+    v.addEventListener("playing",function(){ a.classList.add("on"); });
+    m.appendChild(v); auto.push(v);
+  }else if(!id && fine){ /* older self-hosted pieces: play on hover */
+    var hv=el("video"); hv.muted=true; hv.loop=true; hv.playsInline=true; hv.preload="none"; m.appendChild(hv);
+    a.addEventListener("mouseenter",function(){ if(!hv.src) hv.src=w.url; var p=hv.play(); if(p&&p.then) p.then(function(){ a.classList.add("on"); }).catch(function(){}); });
+    a.addEventListener("mouseleave",function(){ hv.pause(); a.classList.remove("on"); });
+  }
+  if(w.name){
+    var c=el("div","cap"), b=el("b"), i=el("i");
+    b.textContent=w.name; i.textContent=w.meta||""; c.appendChild(b); c.appendChild(i); a.appendChild(c);
+  }
+  a.addEventListener("click",function(e){ e.preventDefault(); open(w); });
+  return a;
+}
+function fill(id,list){ var h=document.getElementById(id); list.forEach(function(w){ h.appendChild(item(w)); }); }
+fill("new-v",NEW_V); fill("new-w",NEW_W); fill("new-rack",NEW_RACK); fill("new-primer",NEW_PRIMER); fill("new-eliton",NEW_ELITON);
+fill("verts",VERTS); fill("films",FILMS); fill("bh-wide",BH_WIDE); fill("bh-tall",BH_TALL);
+Object.keys(SHORTS).forEach(function(k){ fill(k,SHORTS[k]); });
+
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target;
+    if(e.isIntersecting){ if(!v.src) v.src=v.getAttribute("data-src"); var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }); },{rootMargin:"100px"});
+  auto.forEach(function(v){ io.observe(v); });
+  var fo=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); fo.unobserve(e.target); } }); },{rootMargin:"0px 0px -6%"});
+  document.querySelectorAll(".fade").forEach(function(x){ fo.observe(x); });
+}
+setTimeout(function(){ document.querySelectorAll(".fade").forEach(function(x){ x.classList.add("in"); }); }, 4000);
+
+/* hero name: one calm fade-in, no letter tricks */
+setTimeout(function(){ document.getElementById("name").classList.add("in"); },150);
+var stats=[], hv=document.getElementById("hv");
+function clamp(x,a,b){ return x<a?a:x>b?b:x; }
+function frame(){
+  if(!reduced && hv){ var hp=clamp(scrollY/innerHeight,0,1); hv.style.transform="scale("+(1+hp*.05)+")"; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* noise: pre-rendered static tiles cycled ~14fps */
+(function(){
+  var g=document.getElementById("noise"), tiles=[], S=220;
+  for(var t=0;t<5;t++){ var c=document.createElement("canvas"); c.width=c.height=S; var x=c.getContext("2d"), d=x.createImageData(S,S), q=d.data;
+    for(var i=0;i<q.length;i+=4){ var v=(Math.random()*255)|0; q[i]=q[i+1]=q[i+2]=v; q[i+3]=Math.random()<.5?255:0; } x.putImageData(d,0,0); tiles.push("url("+c.toDataURL()+")"); }
+  var k=0; g.style.backgroundImage=tiles[0];
+  if(!reduced) setInterval(function(){ k=(k+1)%tiles.length; g.style.backgroundImage=tiles[k]; },70);
+})();
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

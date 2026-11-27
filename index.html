@@ -66,11 +66,12 @@ header nav{display:flex;gap:clamp(16px,2.4vw,32px)}
 .hero .still{background:url(img/hero.jpg) center/cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.35),transparent 25%,transparent 55%,rgba(11,11,11,.8))}
 .hero-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 var(--gut) clamp(20px,3vw,40px)}
-.name{font-family:"Hanken Grotesk",var(--font);font-weight:200;font-size:clamp(48px,10.6vw,206px);line-height:.9;letter-spacing:-.045em;margin:0;opacity:0;transform:translateY(14px);transition:opacity 1.4s var(--out),transform 1.4s var(--out)}
+.name{font-family:var(--font);font-weight:400;font-size:17px;line-height:1.6;letter-spacing:.3em;text-transform:uppercase;margin:0;opacity:0;transform:translateY(14px);transition:opacity 1.4s var(--out),transform 1.4s var(--out)}
 .name.in{opacity:1;transform:none}
-.name .row{display:block;white-space:nowrap}
-.hero-sub{display:flex;justify-content:space-between;gap:20px;margin-top:clamp(16px,2vw,28px);font-size:14px;color:rgba(233,231,227,.75)}
-@media(max-width:600px){.name{font-size:18vw}.hero-sub{flex-direction:column;gap:6px}}
+.name .row{white-space:nowrap}
+.name .row+.row:before{content:" "}
+.hero-sub{display:flex;justify-content:space-between;gap:20px;margin-top:10px;font-size:14px;color:rgba(233,231,227,.75)}
+@media(max-width:600px){.name{font-size:14px;letter-spacing:.26em}.hero-sub{flex-direction:column;gap:6px}}
 .ch{display:inline-block;will-change:transform}
 
 /* ticker */
@@ -181,7 +182,7 @@ footer div{display:flex;gap:22px}
 
 <header>
   <a href="#top">Dimosthenis Tzortzakakis</a>
-  <nav><a class="hide-s" href="#work">Work</a><a class="hide-s" href="#shorts">Shorts</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#contact">Contact</a></nav>
 </header>
 
 <main id="top">

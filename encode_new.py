@@ -41,6 +41,14 @@ PIECES = {
     "primer-7":     (f"{PR}/day 2/ready/final_10.mp4", 2, 4),
     "primer-8":     (f"{PR}/day 2/ready/final_14.mp4", 2, 4),
     "primer-9":     (f"{PR}/day 2/ready/final_15.mp4", 2, 4),
+    "food-kormos":  ("/Volumes/PHILIPS/scrollwise/maron/sept/ready last/kormos cinematic.mp4", 2, 9),
+    "food-giouzel": ("/Volumes/PHILIPS/scrollwise/maron/sept/ready/giouzel cinematic reel.mp4", 3, 7),
+    "food-lotus":   ("/Volumes/PHILIPS/scrollwise/maron/sept/ready/lotus cinematic reel.mp4", 1, 3),
+    "food-brookie": ("/Volumes/PHILIPS/scrollwise/maron/oct/ready/BROOKIE CINEMATIC SLOW MOTION.mp4", 2, 1),
+    "food-brookie-a":("/Volumes/PHILIPS/scrollwise/maron/oct/ready more/brookie aesthetic.mp4", 1, 4),
+    "food-panetone":("/Volumes/KING 2TB/scrollwise/MARON/nov 2/ready/panetone cinematic.mp4", 4, 9),
+    "food-halloween":("/Volumes/PHILIPS/scrollwise/maron/oct/ready more/halloween cake.mp4", 2, 4),
+    "food-autumn":  ("/Volumes/PHILIPS/scrollwise/maron/sept/ready 2/MARON BIRTHDAY CAKE AUTUMN.mp4", 2, 4),
 }
 
 # hero montage: (source id or path, start, dur, mode)

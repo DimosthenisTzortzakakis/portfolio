@@ -29,7 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Hanken+Grotesk:wght@200&display=swap" rel="stylesheet">
 <script>document.documentElement.className="js"</script>
 <style>
-html,body{background:#0b0b0b;margin:0}
+html{background:#0b0b0b}body{background:transparent;margin:0}
 :root{
   --fg:#e9e7e3; --mute:#85837e; --line:rgba(233,231,227,.12);
   --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",sans-serif;
@@ -46,8 +46,8 @@ img,video{display:block;max-width:100%}
 .wrap{padding-inline:var(--gut);max-width:1680px;margin:0 auto}
 .mute{color:var(--mute)}
 
-/* noise &#8212; animated static over the whole page */
-#noise{position:fixed;inset:-100px;pointer-events:none;z-index:90;opacity:.075;background-size:220px 220px}
+/* noise &#8212; animated static behind the content (videos sit on top) */
+#noise{position:fixed;inset:-100px;pointer-events:none;z-index:-1;opacity:.075;background-size:220px 220px}
 
 /* text link with sliding underline */
 .ln{position:relative;display:inline-block}
@@ -60,7 +60,7 @@ header nav{display:flex;gap:clamp(16px,2.4vw,32px)}
 @media(max-width:600px){header .hide-s{display:none}}
 
 /* hero &#8212; black, type only; the work starts just below the fold */
-.hero{position:relative;height:78svh;min-height:420px;overflow:hidden;background:#0b0b0b}
+.hero{position:relative;height:78svh;min-height:420px;overflow:hidden}
 /* very faint silver light drifting, fades out before the fold edge */
 .lkw{position:absolute;inset:0;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 96%);mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 96%)}
 .lk{position:absolute;inset:-20%;filter:blur(70px);opacity:.3}
@@ -122,7 +122,7 @@ section{padding-top:clamp(70px,8vw,120px)}
 .idx a:hover,.idx a.on{background:var(--fg);color:#0b0b0b}
 .sh .up{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:color .3s}
 .sh .up:hover{color:var(--fg)}.up .ua{transition:transform .3s var(--out)}.up:hover .ua{transform:translateY(-2px)}
-@media(max-width:560px){.idx{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.idx a{padding:12px 2px;text-align:center;font-size:12.5px}.idx .lg{display:none}}
+@media(max-width:560px){.idx{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.idx a{padding:12px 2px;text-align:center;font-size:12.5px}.idx .lg{display:none}}
 html{scroll-behavior:smooth}
 .cat,#work{scroll-margin-top:56px}
 .item{display:block;cursor:pointer}
@@ -217,7 +217,7 @@ footer div{display:flex;gap:22px}
 
 
   <section class="wrap" id="highlights">
-    <nav class="idx" aria-label="Categories"><a href="#work" class="on" aria-current="true"><b>Highlights</b></a><a href="#festival"><b>Festival</b></a><a href="#rack"><b>Rack</b></a><a href="#youtube"><b>YouTube</b></a><a href="#realestate"><b>Real estate</b></a><a href="#brands"><b>Brands<span class="lg"> &amp; events</span></b></a><a href="#boyhero"><b>Boyhero</b></a><a href="#shorts"><b>Shorts</b></a></nav>
+    <nav class="idx" aria-label="Categories"><a href="#work" class="on" aria-current="true"><b>Highlights</b></a><a href="#festival"><b>Festival</b></a><a href="#rack"><b>Music</b></a><a href="#youtube"><b>YouTube</b></a><a href="#realestate"><b>Real estate</b></a><a href="#food"><b>Food</b></a><a href="#brands"><b>Brands<span class="lg"> &amp; events</span></b></a><a href="#boyhero"><b>Beauty</b></a><a href="#shorts"><b>Shorts</b></a></nav>
   </section>
 
   <section class="wrap" id="work">
@@ -229,7 +229,7 @@ footer div{display:flex;gap:22px}
     <div class="grid g3" id="new-primer"></div>
   </section>
   <section class="wrap cat" id="rack">
-    <div class="sh"><h2>Rack</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
+    <div class="sh"><h2>Music</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="grid g3" id="new-rack"></div>
   </section>
   <section class="wrap cat" id="youtube">
@@ -240,12 +240,16 @@ footer div{display:flex;gap:22px}
     <div class="sh"><h2>Real estate</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="grid g4" id="new-eliton"></div>
   </section>
+  <section class="wrap cat" id="food">
+    <div class="sh"><h2>Food</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
+    <div class="grid g4 gl" id="food-g"></div>
+  </section>
   <section class="wrap cat" id="brands">
     <div class="sh"><h2>Brands &amp; events</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="grid g3 gl" id="brands-g"></div>
   </section>
   <section class="wrap cat" id="boyhero">
-    <div class="sh"><h2>Boyhero</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
+    <div class="sh"><h2>Beauty</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="grid g2" id="bh-wide"></div>
     <div class="grid g3 gl" id="bh-tall" style="margin-top:clamp(12px,1.4vw,22px)"></div>
   </section>
@@ -306,13 +310,14 @@ var NEW_W = [
   nw("o2-ai2","w","O2PRO \u2014 AI film II","AI brand film \u00b7 Concept + edit")
 ];
 var NEW_PRIMER = ["primer-1","primer-4","primer-2","primer-5","primer-6","primer-7","primer-3","primer-8","primer-9"].map(function(id){ return nw(id,"q","",""); });
+var FOOD = ["food-kormos","food-giouzel","food-lotus","food-brookie","food-brookie-a","food-panetone","food-halloween","food-autumn"].map(function(id){ return nw(id,"v","",""); });
 var NEW_ELITON = ["eliton-1","eliton-2","eliton-3","eliton-4"].map(function(id){ return nw(id,"v","",""); });
 var NEW_RACK = ["rack-5","rack-2","rack-1"].map(function(id){ return nw(id,"w","",""); });
 
 /* \u2500\u2500 selected (older) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
 var IG = function(id){ return "https://www.instagram.com/reel/"+id+"/"; };
 var IGP = function(id){ return "https://www.instagram.com/p/"+id+"/"; };
-function local(o, id, shape){ o.url="video/"+id+".mp4"; o.poster="img/cover-"+id+".jpg"; o.shape=shape||"v"; return o; }
+function local(o, id, shape){ o.url="video/"+id+".mp4"; o.poster="img/cover-"+id+".jpg"; o.prev="prev/"+id+".mp4"; o.shape=shape||"v"; return o; }
 var YTW = function(id){ return "https://www.youtube.com/watch?v="+id; };
 var VERTS = [
   local({name:"Dontbead4ck Party", meta:"Event film \u00b7 Shot + cut", link:IGP("DYppevhCr8f")}, "DYppevhCr8f"),
@@ -406,7 +411,7 @@ function fill(id,list){ var h=document.getElementById(id); list.forEach(function
 var by=function(arr,re){ return arr.filter(function(w){ return re.test(w.name); })[0]; };
 var LATEST=[by(VERTS,/Mastoras/),by(VERTS,/Sugarskn/),by(VERTS,/Karavas/),by(NEW_V,/Primer/),by(NEW_V,/Marathon/),by(NEW_V,/Boyhero/)];
 var BRANDS=VERTS.concat(NEW_V).filter(function(w){ return LATEST.indexOf(w)<0; });
-fill("new-v",LATEST); fill("new-rack",NEW_RACK); fill("new-primer",NEW_PRIMER); fill("new-eliton",NEW_ELITON);
+fill("new-v",LATEST); fill("new-rack",NEW_RACK); fill("new-primer",NEW_PRIMER); fill("new-eliton",NEW_ELITON); fill("food-g",FOOD);
 fill("films",FILMS); fill("brands-g",BRANDS); fill("bh-wide",BH_WIDE); fill("bh-tall",BH_TALL);
 Object.keys(SHORTS).forEach(function(k){ fill(k,SHORTS[k]); });
 

@@ -240,7 +240,7 @@ footer div{display:flex;gap:22px}
   </section>
   <section class="wrap cat" id="brands">
     <div class="sh"><h2>Brands &amp; events</h2><a class="ln up" href="#highlights">Index ↑</a></div>
-    <div class="grid g3 gl" id="brands"></div>
+    <div class="grid g3 gl" id="brands-g"></div>
   </section>
   <section class="wrap cat" id="boyhero">
     <div class="sh"><h2>Boyhero</h2><a class="ln up" href="#highlights">Index ↑</a></div>
@@ -405,7 +405,7 @@ var by=function(arr,re){ return arr.filter(function(w){ return re.test(w.name); 
 var LATEST=[by(VERTS,/Mastoras/),by(VERTS,/Sugarskn/),by(VERTS,/Karavas/),by(NEW_V,/Primer/),by(NEW_V,/Marathon/),by(NEW_V,/Boyhero/)];
 var BRANDS=VERTS.concat(NEW_V).filter(function(w){ return LATEST.indexOf(w)<0; });
 fill("new-v",LATEST); fill("new-rack",NEW_RACK); fill("new-primer",NEW_PRIMER); fill("new-eliton",NEW_ELITON);
-fill("films",FILMS); fill("brands",BRANDS); fill("bh-wide",BH_WIDE); fill("bh-tall",BH_TALL);
+fill("films",FILMS); fill("brands-g",BRANDS); fill("bh-wide",BH_WIDE); fill("bh-tall",BH_TALL);
 Object.keys(SHORTS).forEach(function(k){ fill(k,SHORTS[k]); });
 
 

@@ -112,6 +112,13 @@ section{padding-top:clamp(70px,8vw,120px)}
 .g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g6{grid-template-columns:repeat(6,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:960px){.g6{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.g3,.g2{grid-template-columns:1fr}.g6{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.gl{grid-template-columns:repeat(2,1fr)}}
+/* highlight categories */
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 clamp(24px,3vw,40px)}
+.cats button{background:none;border:1px solid rgba(233,231,227,.22);color:rgba(233,231,227,.7);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;line-height:1;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.cats button:hover{border-color:rgba(233,231,227,.6);color:var(--fg)}
+.cats button.on{background:var(--fg);border-color:var(--fg);color:#0b0b0b}
+.pn{display:none}.pn.on{display:block}
 .item{display:block;cursor:pointer}
 .item .m{position:relative;overflow:hidden;background:#151515 center/cover;aspect-ratio:16/9}
 .item.v .m{aspect-ratio:9/16}.item.q .m{aspect-ratio:4/3}
@@ -205,26 +212,26 @@ footer div{display:flex;gap:22px}
 
   <section class="wrap" id="work">
     <div class="sh"><h2>Latest</h2></div>
-    <div class="grid g3" id="new-v"></div>
-    <div class="sub"><h3>Rack</h3></div>
-    <div class="grid g3" id="new-rack"></div>
-    <div class="sub"><h3>Primer Music Festival</h3></div>
-    <div class="grid g3" id="new-primer"></div>
-    <div class="sub"><h3>Boyhero</h3></div>
-    <div class="grid g2" id="bh-wide"></div>
-    <div class="grid g3" id="bh-tall" style="margin-top:clamp(12px,1.4vw,22px)"></div>
-    <div class="sub"><h3>Eliton</h3></div>
-    <div class="grid g4" id="new-eliton"></div>
-    <div class="sub"><h3>Long form</h3></div>
-    <div class="grid g2" id="films"></div>
+    <div class="grid g3 gl" id="new-v"></div>
   </section>
 
-  <section class="wrap" id="shorts">
-    <div class="sh"><h2>Shorts</h2></div>
-    <div class="sub" style="margin-top:0"><h3>Vasalos</h3><a class="ln" href="https://www.youtube.com/@Vasalos89/shorts" target="_blank" rel="noopener">@Vasalos89</a></div><div class="grid g6" id="sh-vasalos"></div>
-    <div class="sub"><h3>Fipster</h3><a class="ln" href="https://www.youtube.com/@Fipsterr/shorts" target="_blank" rel="noopener">@Fipsterr</a></div><div class="grid g6" id="sh-fipster"></div>
-    <div class="sub"><h3>Raw House</h3><a class="ln" href="https://www.youtube.com/@rawhouseathens/shorts" target="_blank" rel="noopener">@rawhouseathens</a></div><div class="grid g6" id="sh-rawhouse"></div>
-    <div class="sub"><h3>Orfeas Genkianidis</h3><a class="ln" href="https://www.youtube.com/@OrfeasGenki/shorts" target="_blank" rel="noopener">@OrfeasGenki</a></div><div class="grid g6" id="sh-orfeas"></div>
+  <section class="wrap" id="highlights">
+    <div class="sh"><h2>Highlights</h2></div>
+    <div class="cats" role="tablist">
+      <button type="button" role="tab" data-c="festival" class="on">Festival</button><button type="button" role="tab" data-c="rack">Rack</button><button type="button" role="tab" data-c="youtube">YouTube</button><button type="button" role="tab" data-c="realestate">Real estate</button><button type="button" role="tab" data-c="brands">Brands &amp; events</button><button type="button" role="tab" data-c="boyhero">Boyhero</button><button type="button" role="tab" data-c="shorts">Shorts</button>
+    </div>
+    <div class="pn on" data-c="festival"><div class="grid g3" id="new-primer"></div></div>
+    <div class="pn" data-c="rack"><div class="grid g3" id="new-rack"></div></div>
+    <div class="pn" data-c="youtube"><div class="grid g2" id="films"></div></div>
+    <div class="pn" data-c="realestate"><div class="grid g4" id="new-eliton"></div></div>
+    <div class="pn" data-c="brands"><div class="grid g3 gl" id="brands"></div></div>
+    <div class="pn" data-c="boyhero"><div class="grid g2" id="bh-wide"></div><div class="grid g3 gl" id="bh-tall" style="margin-top:clamp(12px,1.4vw,22px)"></div></div>
+    <div class="pn" data-c="shorts">
+      <div class="sub" style="margin-top:0"><h3>Vasalos</h3><a class="ln" href="https://www.youtube.com/@Vasalos89/shorts" target="_blank" rel="noopener">@Vasalos89</a></div><div class="grid g6" id="sh-vasalos"></div>
+      <div class="sub"><h3>Fipster</h3><a class="ln" href="https://www.youtube.com/@Fipsterr/shorts" target="_blank" rel="noopener">@Fipsterr</a></div><div class="grid g6" id="sh-fipster"></div>
+      <div class="sub"><h3>Raw House</h3><a class="ln" href="https://www.youtube.com/@rawhouseathens/shorts" target="_blank" rel="noopener">@rawhouseathens</a></div><div class="grid g6" id="sh-rawhouse"></div>
+      <div class="sub"><h3>Orfeas Genkianidis</h3><a class="ln" href="https://www.youtube.com/@OrfeasGenki/shorts" target="_blank" rel="noopener">@OrfeasGenki</a></div><div class="grid g6" id="sh-orfeas"></div>
+    </div>
   </section>
 
   <section class="wrap" id="about">
@@ -374,12 +381,18 @@ function item(w){
 }
 function fill(id,list){ var h=document.getElementById(id); list.forEach(function(w){ h.appendChild(item(w)); }); }
 var by=function(arr,re){ return arr.filter(function(w){ return re.test(w.name); })[0]; };
-var LATEST=[by(VERTS,/Mastoras/),by(VERTS,/Dontbead4ck/),by(VERTS,/Sugarskn/),by(VERTS,/Naughty/),by(VERTS,/Karavas/),by(NEW_V,/Esquire/),by(NEW_V,/Marathon/),by(NEW_V,/Primer/),by(NEW_V,/Boyhero/)];
-var REST_V=NEW_V.filter(function(w){ return LATEST.indexOf(w)<0; });
-VERTS=VERTS.filter(function(w){ return LATEST.indexOf(w)<0; }).concat(REST_V);
+var LATEST=[by(VERTS,/Mastoras/),by(VERTS,/Sugarskn/),by(VERTS,/Karavas/),by(NEW_V,/Primer/),by(NEW_V,/Marathon/),by(NEW_V,/Boyhero/)];
+var BRANDS=VERTS.concat(NEW_V).filter(function(w){ return LATEST.indexOf(w)<0; });
 fill("new-v",LATEST); fill("new-rack",NEW_RACK); fill("new-primer",NEW_PRIMER); fill("new-eliton",NEW_ELITON);
-fill("films",FILMS); fill("bh-wide",BH_WIDE); fill("bh-tall",BH_TALL);
+fill("films",FILMS); fill("brands",BRANDS); fill("bh-wide",BH_WIDE); fill("bh-tall",BH_TALL);
 Object.keys(SHORTS).forEach(function(k){ fill(k,SHORTS[k]); });
+/* highlight categories: one panel at a time */
+var cbs=document.querySelectorAll(".cats button"), pns=document.querySelectorAll(".pn");
+cbs.forEach(function(b){ b.setAttribute("aria-selected",b.classList.contains("on")); b.addEventListener("click",function(){
+  var c=b.getAttribute("data-c");
+  cbs.forEach(function(x){ var on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-selected",on); });
+  pns.forEach(function(pn){ var on=pn.getAttribute("data-c")===c; pn.classList.toggle("on",on); if(on) pn.querySelectorAll(".fade").forEach(function(f){ f.classList.add("in"); }); });
+}); });
 
 if("IntersectionObserver" in window){
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target;

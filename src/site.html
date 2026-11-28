@@ -120,7 +120,9 @@ section{padding-top:clamp(70px,8vw,120px)}
 .idx a{padding:11px 18px;border-right:1px solid rgba(233,231,227,.18);border-bottom:1px solid rgba(233,231,227,.18);font-size:14px;line-height:1.2;white-space:nowrap;transition:background .35s,color .35s}
 .idx b{font-weight:400}
 .idx a:hover,.idx a.on{background:var(--fg);color:#0b0b0b}
-.sh .up{color:var(--mute)}
+.sh .up{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:color .3s}
+.sh .up:hover{color:var(--fg)}.up .ua{transition:transform .3s var(--out)}.up:hover .ua{transform:translateY(-2px)}
+@media(max-width:560px){.idx{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.idx a{padding:12px 2px;text-align:center;font-size:12.5px}.idx .lg{display:none}}
 html{scroll-behavior:smooth}
 .cat,#work{scroll-margin-top:56px}
 .item{display:block;cursor:pointer}
@@ -215,7 +217,7 @@ footer div{display:flex;gap:22px}
 
 
   <section class="wrap" id="highlights">
-    <nav class="idx" aria-label="Categories"><a href="#work" class="on" aria-current="true"><b>Highlights</b></a><a href="#festival"><b>Festival</b></a><a href="#rack"><b>Rack</b></a><a href="#youtube"><b>YouTube</b></a><a href="#realestate"><b>Real estate</b></a><a href="#brands"><b>Brands &amp; events</b></a><a href="#boyhero"><b>Boyhero</b></a><a href="#shorts"><b>Shorts</b></a></nav>
+    <nav class="idx" aria-label="Categories"><a href="#work" class="on" aria-current="true"><b>Highlights</b></a><a href="#festival"><b>Festival</b></a><a href="#rack"><b>Rack</b></a><a href="#youtube"><b>YouTube</b></a><a href="#realestate"><b>Real estate</b></a><a href="#brands"><b>Brands<span class="lg"> &amp; events</span></b></a><a href="#boyhero"><b>Boyhero</b></a><a href="#shorts"><b>Shorts</b></a></nav>
   </section>
 
   <section class="wrap" id="work">
@@ -223,32 +225,32 @@ footer div{display:flex;gap:22px}
   </section>
 
   <section class="wrap cat" id="festival">
-    <div class="sh"><h2>Festival</h2><a class="ln up" href="#highlights">Index ↑</a></div>
+    <div class="sh"><h2>Festival</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="grid g3" id="new-primer"></div>
   </section>
   <section class="wrap cat" id="rack">
-    <div class="sh"><h2>Rack</h2><a class="ln up" href="#highlights">Index ↑</a></div>
+    <div class="sh"><h2>Rack</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="grid g3" id="new-rack"></div>
   </section>
   <section class="wrap cat" id="youtube">
-    <div class="sh"><h2>YouTube</h2><a class="ln up" href="#highlights">Index ↑</a></div>
+    <div class="sh"><h2>YouTube</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="grid g2" id="films"></div>
   </section>
   <section class="wrap cat" id="realestate">
-    <div class="sh"><h2>Real estate</h2><a class="ln up" href="#highlights">Index ↑</a></div>
+    <div class="sh"><h2>Real estate</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="grid g4" id="new-eliton"></div>
   </section>
   <section class="wrap cat" id="brands">
-    <div class="sh"><h2>Brands &amp; events</h2><a class="ln up" href="#highlights">Index ↑</a></div>
+    <div class="sh"><h2>Brands &amp; events</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="grid g3 gl" id="brands-g"></div>
   </section>
   <section class="wrap cat" id="boyhero">
-    <div class="sh"><h2>Boyhero</h2><a class="ln up" href="#highlights">Index ↑</a></div>
+    <div class="sh"><h2>Boyhero</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="grid g2" id="bh-wide"></div>
     <div class="grid g3 gl" id="bh-tall" style="margin-top:clamp(12px,1.4vw,22px)"></div>
   </section>
   <section class="wrap cat" id="shorts">
-    <div class="sh"><h2>Shorts</h2><a class="ln up" href="#highlights">Index ↑</a></div>
+    <div class="sh"><h2>Shorts</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="sub" style="margin-top:0"><h3>Vasalos</h3><a class="ln" href="https://www.youtube.com/@Vasalos89/shorts" target="_blank" rel="noopener">@Vasalos89</a></div><div class="grid g6" id="sh-vasalos"></div>
     <div class="sub"><h3>Fipster</h3><a class="ln" href="https://www.youtube.com/@Fipsterr/shorts" target="_blank" rel="noopener">@Fipsterr</a></div><div class="grid g6" id="sh-fipster"></div>
     <div class="sub"><h3>Raw House</h3><a class="ln" href="https://www.youtube.com/@rawhouseathens/shorts" target="_blank" rel="noopener">@rawhouseathens</a></div><div class="grid g6" id="sh-rawhouse"></div>

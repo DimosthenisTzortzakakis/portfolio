@@ -124,7 +124,7 @@ section{padding-top:clamp(70px,8vw,120px)}
 .sh .up:hover{color:var(--fg)}.up .ua{transition:transform .3s var(--out)}.up:hover .ua{transform:translateY(-2px)}
 @media(max-width:560px){.idx{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.idx a{padding:12px 2px;text-align:center;font-size:12.5px}.idx .lg{display:none}}
 html{scroll-behavior:smooth}
-.cat,#work{scroll-margin-top:56px}
+.cat,#work{scroll-margin-top:56px}#highlights{scroll-margin-top:40px}
 .item{display:block;cursor:pointer}
 .item .m{position:relative;overflow:hidden;background:#151515 center/cover;aspect-ratio:16/9}
 .item.v .m{aspect-ratio:9/16}.item.q .m{aspect-ratio:4/3}
@@ -251,7 +251,7 @@ footer div{display:flex;gap:22px}
   <section class="wrap cat" id="boyhero">
     <div class="sh"><h2>Beauty</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <div class="grid g2" id="bh-wide"></div>
-    <div class="grid g3 gl" id="bh-tall" style="margin-top:clamp(12px,1.4vw,22px)"></div>
+    <div class="grid g4 gl" id="bh-tall" style="margin-top:clamp(12px,1.4vw,22px)"></div>
   </section>
   <section class="wrap cat" id="shorts">
     <div class="sh"><h2>Shorts</h2><a class="up" href="#highlights">Categories <svg class="ua" viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
@@ -288,6 +288,12 @@ footer div{display:flex;gap:22px}
 </main>
 
 <script>
+/* refresh always starts at the top: no restored scroll, no #hash jump */
+if("scrollRestoration" in history) history.scrollRestoration="manual";
+if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+window.scrollTo(0,0);
+</script>
+<script>
 (function(){
 "use strict";
 var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -298,8 +304,8 @@ var fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
    \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 */
 function nw(id, shape, name, meta){ return {name:name, meta:meta, url:"video/"+id+".mp4", poster:"img/w-"+id+".jpg", prev:"prev/"+id+".mp4", shape:shape}; }
 var NEW_V = [
-  nw("esquire","v","Mitsikeli \u00d7 Esquire","Event film \u00b7 Cut + colour"),
-  nw("artisan-vogue","v","Artisan \u00d7 Vogue","Change Makers \u00b7 Edit"),
+  nw("esquire","v","Mitsikeli \u00d7 Esquire","Event film \u00b7 Shot + cut"),
+  nw("artisan-vogue","v","Artisan \u00d7 Vogue","Change Makers \u00b7 Shot + cut"),
   nw("o2-expo","v","O2PRO \u2014 Marathon Expo","Event \u00b7 Shot + cut"),
   nw("boyhero-cy","v","Boyhero \u2014 Cyprus launch","Highlight \u00b7 Shot + cut"),
   nw("primer-axwell","v","Primer Music Festival","Axwell \u00b7 Shot + cut"),
@@ -310,8 +316,8 @@ var NEW_W = [
   nw("o2-ai2","w","O2PRO \u2014 AI film II","AI brand film \u00b7 Concept + edit")
 ];
 var NEW_PRIMER = ["primer-1","primer-4","primer-2","primer-5","primer-6","primer-7","primer-3","primer-8","primer-9"].map(function(id){ return nw(id,"q","",""); });
-var FOOD = ["food-kormos","food-giouzel","food-lotus","food-brookie","food-brookie-a","food-panetone","food-halloween","food-autumn"].map(function(id){ return nw(id,"v","",""); });
-var NEW_ELITON = ["eliton-1","eliton-2","eliton-3","eliton-4"].map(function(id){ return nw(id,"v","",""); });
+var FOOD = ["food-kormos","food-giouzel","food-lotus","food-brookie","food-brookie-a","food-panetone","food-halloween","food-autumn"].map(function(id){ return nw(id,"v","Maron","Shot + cut"); });
+var NEW_ELITON = ["eliton-1","eliton-2","eliton-3","eliton-4"].map(function(id){ return nw(id,"v","Eliton","Shot + cut"); });
 var NEW_RACK = ["rack-5","rack-2","rack-1"].map(function(id){ return nw(id,"w","",""); });
 
 /* \u2500\u2500 selected (older) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
@@ -342,11 +348,12 @@ var BH_WIDE = [
   local({name:"Boyhero \u2014 Backstage", meta:"Shot + cut", link:IG("DZU97fMCado")}, "DZU97fMCado", "q")
 ];
 var BH_TALL = [
-  local({name:"Boyhero \u2014 Castings", meta:"", link:IG("DXop-1qjCE7")}, "DXop-1qjCE7"),
-  local({name:"Boyhero \u2014 Castings", meta:"Episode 4", link:IG("DX86ZFNMNrD")}, "DX86ZFNMNrD"),
-  local({name:"Boyhero \u2014 Castings", meta:"", link:IG("DYR7cizs-YC")}, "DYR7cizs-YC")
+  local({name:"Boyhero \u2014 Castings", meta:"Episode 1", link:IG("DXop-1qjCE7")}, "DXop-1qjCE7"),
+  local({name:"Boyhero \u2014 Castings", meta:"Episode 2", link:IG("DX86ZFNMNrD")}, "DX86ZFNMNrD"),
+  (function(o){ o.name="Boyhero \u2014 Castings"; o.meta="Episode 3"; o.link="https://www.tiktok.com/@boyhero.co/video/7637165951921720597"; return o; })(nw("bh-cast-3","v")),
+  local({name:"Boyhero \u2014 Castings", meta:"Episode 4", link:IG("DYR7cizs-YC")}, "DYR7cizs-YC")
 ];
-function yt(id){ return {url:"https://www.youtube.com/shorts/"+id, shape:"v"}; }
+function yt(id){ return {url:"https://www.youtube.com/shorts/"+id, prev:"prev/yt-"+id+".mp4", shape:"v"}; }
 var SHORTS = {
   "sh-orfeas":  ["qXq16bKHoLk","8o31ZBMwF_k","kgb375PXlXo","_Z8StaFAbHA","gEEAQs16ruY","wawiVvj4QGM"].map(yt),
   "sh-fipster": ["hcfBjZ9Ov2E","lOlKSMVHHnE","bjfWg3xHTk4","Uaup-bZk7hI","X-RW_Nw0IiY","RyQ0WjLO-YM"].map(yt),
